@@ -18,6 +18,7 @@ discovery:
   add_devices: true
   threads: 4
   check_all: false
+  use_snmp_v1: false
   replace_devices: true
 global:
   poll_time_sec: 60
