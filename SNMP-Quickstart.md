@@ -1,6 +1,6 @@
 Download the ktranslate image: 
 
-`docker pull kentik/ktranslate`
+`docker pull kentik/ktranslate:v2`
 
 Discover SNMP devices:
 
