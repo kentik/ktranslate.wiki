@@ -2,10 +2,12 @@ Download the ktranslate image:
 
 `docker pull kentik/ktranslate:v2`
 
-Pull out SNMP config file:
+Pull out SNMP config file to local directory and discard container:
 
 ```
-docker run --rm -v `pwd`:/tmp --entrypoint cp kentik/ktranslate:v2 /etc/snmp-base.yaml /tmp/
+id=$(docker create kentik/ktranslate:v2)
+docker cp $id:/etc/snmp-base.yaml .
+docker rm -v $id
 ```
 
 Edit the file snmp-base.yaml, setting `cidrs:` and `default_communities:` to be correct for your network.
@@ -50,13 +52,13 @@ docker run -d --name ktranslate --net=host \
   -e KENTIK_API_TOKEN=$KENTIK_TOKEN \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
   kentik/ktranslate:v2 \
-    -snmp=/snmp-base.yaml \
-    -compression=gzip \
-    -sinks=new_relic \
-    -nr_account_id=$NR_ACCOUNT_ID \
-    -log_level=info \
-    -format=new_relic_metric \
-    -kentik_email=me@foo.com
+    -snmp /snmp-base.yaml \
+    -compression gzip \
+    -sinks new_relic \
+    -nr_account_id $NR_ACCOUNT_ID \
+    -log_level info \
+    -format new_relic_metric \
+    -kentik_email me@foo.com
 ```
 
 Get logs with `docker logs ktranslate`
