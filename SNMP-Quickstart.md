@@ -21,6 +21,12 @@ docker run -ti --name ktranslate --rm --net=host \
     -snmp_discovery true
 ```
 
+Look for a log line like `[Info] KTranslate Adding 3 new snmp devices to the config, 0 replaced from 3`.
+
+If nothing is discovered, re-run and/or increase the timeout value `timeout_ms:`.
+
+Discovered devices are listed in the `snmp-base.yaml` file.
+
 Run polling:
 
 ```
@@ -33,3 +39,5 @@ docker run -ti --name ktranslate --rm --net=host \
     -format json \
     -kentik_email me@foo.com
 ```
+
+By default, only the mib `IF-MIB` is polled. Add other mibs here as your devices supports them. 
