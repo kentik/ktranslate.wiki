@@ -41,3 +41,22 @@ docker run -ti --name ktranslate --rm --net=host \
 ```
 
 By default, only the mib `IF-MIB` is polled. Add other mibs here as your devices supports them. 
+
+To send to a sink such as New Relic, run:
+
+```
+docker run -d --name ktranslate --net=host \
+  -e NEW_RELIC_API_KEY=NRII-$NR_TOKEN  \
+  -e KENTIK_API_TOKEN=$KENTIK_TOKEN \
+  -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
+  kentik/ktranslate:v2 \
+    -snmp /snmp-base.yaml \
+    -compression gzip \
+    -sinks new_relic \
+    -nr_account_id $NR_ACCOUNT_ID \
+    -log_level info \
+    -format new_relic_metric \
+    -kentik_email me@foo.com
+```
+
+Get logs with `docker logs ktranslate`
