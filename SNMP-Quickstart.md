@@ -2,10 +2,12 @@ Download the ktranslate image:
 
 `docker pull kentik/ktranslate:v2`
 
-Pull out SNMP config file:
+Pull out SNMP config file to local directory and discard container:
 
 ```
-docker run --rm -v `pwd`:/tmp --entrypoint cp kentik/ktranslate:v2 /etc/snmp-base.yaml /tmp/
+id=$(docker create image-name)
+docker cp $id:/etc/snmp-base.yaml .
+docker rm -v $id
 ```
 
 Edit the file snmp-base.yaml, setting `cidrs:` and `default_communities:` to be correct for your network.
