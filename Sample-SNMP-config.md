@@ -48,3 +48,12 @@ cidrs.yaml:
 - 10.20.0.0/24
 ```
 
+Example v3 config:
+```
+  default_v3:
+    user_name: userNamev3
+    authentication_protocol: MD5
+    authentication_passphrase: authPassPrivacy
+    privacy_protocol: AES
+    privacy_passphrase: passPrivacy
+```
