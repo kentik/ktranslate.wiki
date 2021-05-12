@@ -39,6 +39,9 @@ deviceOne:
   device_ip: 10.10.0.201
   oid: .1.3.6.1.4.1.21695.1.10.7.2.1.2.0
   snmp_comm: public
+  user_tags:
+    key1: val1
+    key2: val2
 ```
 
 cidrs.yaml:
