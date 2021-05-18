@@ -23,3 +23,32 @@ docker run \
 Point firehose at this endpoint:
 
 https://kb.kentik.com/v0/Fc19.htm#Fc19-Firehose_Data_Sources
+
+And you should see output. Next steps include sending data into New Relic. 
+
+Send flow data with: 
+
+```
+docker run \
+ -e NEW_RELIC_API_KEY=NRII-$NR_TOKEN \
+ -e KENTIK_API_TOKEN=$KENTIK_TOKEN \
+ -p 8082:8082 \
+ kentik/ktranslate:v2 \
+  -nr_account_id $NR_ACCOUNT_ID \
+  -kentik_email me@foo.com \
+  nr1.flow
+```
+
+Send VPC logs to New Relic with:
+
+```
+docker run \
+ -e NEW_RELIC_API_KEY=NRII-$NR_TOKEN \
+ -e KENTIK_API_TOKEN=$KENTIK_TOKEN \
+ -p 8082:8082 \
+ kentik/ktranslate:v2 \
+  -nr_account_id $NR_ACCOUNT_ID \
+  -kentik_email me@foo.com \
+  nr1.vpc
+```
+
