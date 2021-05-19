@@ -25,6 +25,6 @@ docker run --name ktranslate -d \
     -vpc aws \
     -sqs_name https://sqs.us-east-1.amazonaws.com/ACCOUNT_ID/QName \
     -iam_role arn:aws:iam::ACCONT_ID:role/NAME \
-    -aws_regions us-east-1,us-east-2
+    -aws_regions us-east-1,us-east-2 \
     nr1.vpc
 ```
