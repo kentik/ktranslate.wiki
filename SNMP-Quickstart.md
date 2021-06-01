@@ -25,7 +25,7 @@ docker run -ti --name ktranslate --rm --net=host \
 
 Look for a log line like `[Info] KTranslate Adding 3 new snmp devices to the config, 0 replaced from 3`.
 
-If nothing is discovered, re-run and/or increase the timeout value `timeout_ms:`. Consider setting `check_all` to `true` as well. This will slow down the discovery process but find otherwise hidden devices. If still nothing is discovered, set the cidr blocks to be **/32**. This forces the discovery process into a more in depth mode which should work as long as the device is snmpwalk-able. 
+If nothing is discovered, re-run and/or increase the timeout value `timeout_ms:`. Consider setting `check_all` to `true` as well. This will slow down the discovery process but find otherwise hidden devices. If still nothing is discovered, set the `cidrs:` blocks to be only `/32` length. This forces the discovery process into a more in depth mode which should work as long as the device is snmpwalk-able. 
 
 Discovered devices are listed in the `snmp-base.yaml` file.
 
