@@ -20,7 +20,7 @@ docker run -ti --name ktranslate --rm --net=host \
   kentik/ktranslate:v2 \
     -snmp /snmp-base.yaml \
     -log_level info \
-    -snmp_discovery true
+    -snmp_discovery=true
 ```
 
 Look for a log line like `[Info] KTranslate Adding 3 new snmp devices to the config, 0 replaced from 3`.
