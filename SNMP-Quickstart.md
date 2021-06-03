@@ -35,9 +35,9 @@ Run polling:
 docker run -ti --name ktranslate --rm --net=host \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
   kentik/ktranslate:v2 \
-    -snmp /snmp-base.yaml \
-    -log_level info \
-    -format json 
+    -snmp=/snmp-base.yaml \
+    -log_level=info \
+    -format=json 
 ```
 
 By default, only the mib `IF-MIB` is polled. Add other mibs here as your devices supports them. 
