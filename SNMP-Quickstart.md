@@ -46,15 +46,15 @@ To send to a sink such as New Relic, run:
 
 ```
 docker run -d --name ktranslate --net=host \
-  -e NEW_RELIC_API_KEY=NRII-$NR_TOKEN  \
+  -e NEW_RELIC_API_KEY=$NR_TOKEN  \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
   kentik/ktranslate:v2 \
     -snmp /snmp-base.yaml \
-    -compression gzip \
-    -sinks new_relic \
-    -nr_account_id $NR_ACCOUNT_ID \
-    -log_level info \
-    -format new_relic_metric 
+    -compression=gzip \
+    -sinks=new_relic \
+    -nr_account_id=$NR_ACCOUNT_ID \
+    -log_level=info \
+    -format=new_relic_metric 
 ```
 
 Get logs with `docker logs ktranslate`
