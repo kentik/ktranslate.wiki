@@ -54,13 +54,25 @@ Change the port with the flag `--nf.port=2055` for example.
 
 Create a vpc log export sending logs to an S3 bucket.
 
+https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-s3.html
+
+Note: you _must_ send the version field in the log. Any other field elements are optional. 
+
 ## Step 2
 
 Enable notification of new objects in this bucket going to a sqs Queue. 
 
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html
+
+Replace $AWS_QUEUE with the created Queue's URL. For example, https://sqs.us-east-1.amazonaws.com/ACCOUNT_ID/Q_NAME
+
 ## Step 3
 
 Create a role which can view objects in this bucket and list EC2 instances.
+
+Replace $AWS_ROLE with this role. 
+
+Replace $REGIONS with a set of AWS regions to look for EC2 instances in. Defaults to us-east-1. Comma separate regions to add multiple ones (us-east-1,us-east-2). The created role must have read only EC2 permissions for these regions. 
 
 ## Step 4
 
@@ -73,10 +85,9 @@ docker run --name ktranslate -d \
   kentik/ktranslate:v2 \
     -nr_account_id=$NR_ACCOUNT_ID \
     -vpc=aws \
-    -sqs_name=https://sqs.us-east-1.amazonaws.com/ACCOUNT_ID/QName \
-    -iam_role=arn:aws:iam::ACCONT_ID:role/NAME \
+    -sqs_name=$AWS_QUEUE \
+    -iam_role=$AWS_ROLE \
     -aws_regions=$REGIONS \
     nr1.vpc
 ```
 
-Replace $REGIONS with a set of AWS regions to look for EC2 instances in. Defaults to us-east-1. Comma separate regions to add multiple ones (us-east-1,us-east-2).
