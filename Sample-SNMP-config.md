@@ -17,7 +17,6 @@ discovery:
   default_v3: null
   add_devices: true
   threads: 4
-  check_all: false
   use_snmp_v1: false
   replace_devices: true
 global:
