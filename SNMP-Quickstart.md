@@ -56,8 +56,6 @@ Towards the end of the discovery process, you should see a log line similar to:
 
 If nothing is discovered, increase the timeout value `timeout_ms:` in the config file and re-run discovery.
 
-*Consider setting `check_all` to `true` as well. This will slow down the discovery process but find otherwise hidden devices.*
-
 If still nothing is discovered, set the `cidrs:` blocks to be only `/32` length. This forces the discovery process into a more in depth mode which should work as long as the device is reachable via SNMP. 
 
 After successful discovery, devices are listed in the `snmp-base.yaml` file. By default, only the mib `IF-MIB` is polled. Add other mibs here as your devices support them. 
