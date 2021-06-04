@@ -1,12 +1,12 @@
 # Pre-reqs
 
-Validate you have `docker` installed and running [docs](https://docs.docker.com/engine/install/)
+Validate you have `docker` installed and running ([docs](https://docs.docker.com/engine/install/))
 
 ```bash
 docker version --format '{{.Server.Version}}'
 ```
 
-Validate you have a non-root user available in the `docker` group [docs](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
+Validate you have a non-root user available in the `docker` group ([docs](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user))
 
 ```shell
 /etc/group -e "docker"
