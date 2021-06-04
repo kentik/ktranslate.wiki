@@ -91,4 +91,4 @@ docker run --name ktranslate -d \
     nr1.vpc
 ```
 
-To scale to high volumns, create multiple instances of ktranslate all reading from the same queue. 
+To scale to high volumes, create multiple instances of ktranslate all reading from the same queue. 
