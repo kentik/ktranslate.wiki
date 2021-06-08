@@ -80,7 +80,7 @@ docker run -ti --name ktranslate --rm --net=host \
 *This will require you have your New Relic [Account ID](https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/account-id/) and [Insights Insert Key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#insights-insert-key), replacing `$NR_INSIGHTS_INSERT_KEY` and `$NR_ACCOUNT_ID` in this command, respectively*
 
 ```shell
-docker run -d --name ktranslate --net=host \
+docker run -d --name ktranslate \
   -e NEW_RELIC_API_KEY=$NR_INSIGHTS_INSERT_KEY  \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
   kentik/ktranslate:v2 \
