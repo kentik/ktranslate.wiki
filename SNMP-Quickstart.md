@@ -89,6 +89,8 @@ docker run -d --name ktranslate \
     -sinks=new_relic \
     -nr_account_id=$NR_ACCOUNT_ID \
     -log_level=info \
+    -metrics=jchf \
+    -tee_logs=true \
     -format=new_relic_metric 
 ```
 
