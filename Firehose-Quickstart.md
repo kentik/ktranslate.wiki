@@ -31,6 +31,8 @@ docker run \
  kentik/ktranslate:v2 \
   -nr_account_id $NR_ACCOUNT_ID \
   -kentik_email me@foo.com \
+  -metrics=jchf \
+  -tee_logs=true \
   nr1.flow
 ```
 
@@ -48,6 +50,8 @@ docker run \
  -p 8082:8082 \
  kentik/ktranslate:v2 \
   -nr_account_id $NR_ACCOUNT_ID \
+  -metrics=jchf \
+  -tee_logs=true \
   -kentik_email me@foo.com \
   nr1.vpc
 ```
