@@ -9,7 +9,7 @@ docker version --format '{{.Server.Version}}'
 Validate you have a non-root user available in the `docker` group ([docs](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user))
 
 ```shell
-/etc/group -e "docker"
+grep -e "docker" /etc/group
 ```
 
 # Step 1
@@ -91,9 +91,48 @@ docker run -d --name ktranslate \
     -log_level=info \
     -metrics=jchf \
     -tee_logs=true \
+    -max_flows_per_message=100 \
     -format=new_relic_metric 
 ```
 
 # Troubleshooting
 
 Get logs with `docker logs ktranslate`
+
+Logs are also sent to New Relic using the `--tee_logs=true` argument during deployment of the container. You can find them in the New Relic Logs UI with this search: 
+
+```
+collector.name:"ktranslate"
+```
+
+Additionally, you can capture the latest performance metrics of ktranslate from the `--metrics=jchf` argument during container deployment.
+
+|               Metric Name              |                                       Description                                       |
+|:--------------------------------------:|:---------------------------------------------------------------------------------------:|
+| baseserver_healthcheck_execution_total | Rate of internal health checks; Shows mostly that things are not deadlocked             |
+| delivery_bytes_nr                      | Rate of bytes/sec sent to NR                                                            |
+| delivery_logs_nr                       | Rate of logs sent to New Relic                                                          |
+| delivery_wins_nr                       | Rate of 200 HTTP codes received from sending metrics and events to NR                   |
+| device_metrics                         | Rate of SNMP polling of device level metrics                                            |
+| inputq                                 | Rate (msg/sec) of messages recieved over the  last 60 sec from inputs (SNMP, VPC, Flow) |
+| interface_metrics                      | Rate of SNMP polling of interface level metrics                                         |
+| jchfq                                  | Gauge with number of available pre-allocated buffers; Should be ~8,000                  |
+
+
+You can query these in the New Relic One UI with the following NRQL:
+
+```
+FROM Metric
+SELECT
+latest(kentik.ktranslate.chf.kkc.baseserver_healthcheck_execution_total) AS 'baseserver_healthcheck_execution_total',
+latest(kentik.ktranslate.chf.kkc.delivery_bytes_nr) AS 'delivery_bytes_nr',
+latest(kentik.ktranslate.chf.kkc.delivery_logs_nr) AS 'delivery_logs_nr',
+latest(kentik.ktranslate.chf.kkc.delivery_wins_nr) AS 'delivery_wins_nr',
+latest(kentik.ktranslate.chf.kkc.device_metrics) AS 'device_metrics',
+latest(kentik.ktranslate.chf.kkc.inputq) AS 'inputq',
+latest(kentik.ktranslate.chf.kkc.interface_metrics) AS 'interface_metrics',
+latest(kentik.ktranslate.chf.kkc.jchfq) AS 'jchfq'
+WHERE provider = 'kentik-agent'
+AND instrumentation.name = 'heartbeat'
+LIMIT MAX
+```
