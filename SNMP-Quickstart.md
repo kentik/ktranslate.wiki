@@ -97,6 +97,8 @@ docker run -d --name ktranslate \
 
 # Troubleshooting
 
+## Logs
+
 Get logs with `docker logs ktranslate`
 
 Logs are also sent to New Relic using the `--tee_logs=true` argument during deployment of the container. You can find them in the New Relic Logs UI with this search: 
@@ -104,6 +106,14 @@ Logs are also sent to New Relic using the `--tee_logs=true` argument during depl
 ```
 collector.name:"ktranslate"
 ```
+
+And filter out the `[Info]` messages with this: 
+
+```
+collector.name:"ktranslate" message:-*\[Info\]*
+```
+
+## Metrics
 
 Additionally, you can capture the latest performance metrics of ktranslate from the `--metrics=jchf` argument during container deployment.
 
