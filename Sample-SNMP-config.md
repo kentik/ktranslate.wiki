@@ -1,6 +1,6 @@
 snmp.yaml: 
 
-```
+```yaml
 devices: "@devices.yaml"
 trap:
   listen: 127.0.0.1:162
@@ -33,11 +33,12 @@ global:
 
 devices.yaml:
 
-```
+```yaml
 deviceOne:
   device_ip: 10.10.0.201
   oid: .1.3.6.1.4.1.21695.1.10.7.2.1.2.0
   snmp_comm: public
+  poll_time_sec: 300    # Optional override of global interval
   user_tags:
     key1: val1
     key2: val2
@@ -45,13 +46,14 @@ deviceOne:
 
 cidrs.yaml:
 
-```
+```yaml
 - 10.10.0.0/24
 - 10.20.0.0/24
 ```
 
 Example v3 config:
-```
+
+```yaml
   default_v3:
     user_name: userNamev3
     authentication_protocol: MD5
