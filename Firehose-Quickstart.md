@@ -47,7 +47,7 @@ Sample Output:
 2021-07-06T21:51:19.581 ktranslate [Info] KTranslate System running with format new_relic, compression gzip, max flows: 10000, sample rate 1000:1 after 100
 ```
 
-Optional: Pass in a MaxMind GeoIP DB to the --geo flag. For exmaple: `-geo /etc/country/GeoLite2-Country.mmdb`
+Optional: Pass in a MaxMind GeoIP DB to the --geo flag. For example: `-geo /etc/country/GeoLite2-Country.mmdb`
 
 ----------------------
 
