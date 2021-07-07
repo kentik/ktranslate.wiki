@@ -120,7 +120,7 @@ Additionally, you can capture the latest performance metrics of ktranslate from 
 |               Metric Name              |                                       Description                                       |
 |:--------------------------------------:|:---------------------------------------------------------------------------------------:|
 | baseserver_healthcheck_execution_total | Rate of internal health checks; Shows mostly that things are not deadlocked             |
-| delivery_metrics_nr                      | Rate of bytes/sec sent to NR                                                            |
+| delivery_metrics_nr                    | Rate of metrics sent to New Relic                                                       |
 | delivery_logs_nr                       | Rate of logs sent to New Relic                                                          |
 | delivery_wins_nr                       | Rate of 200 HTTP codes received from sending metrics and events to NR                   |
 | device_metrics                         | Rate of SNMP polling of device level metrics                                            |
@@ -135,7 +135,7 @@ You can query these in the New Relic One UI with the following NRQL:
 FROM Metric
 SELECT
 latest(kentik.ktranslate.chf.kkc.baseserver_healthcheck_execution_total) AS 'baseserver_healthcheck_execution_total',
-latest(kentik.ktranslate.chf.kkc.delivery_bytes_nr) AS 'delivery_bytes_nr',
+latest(kentik.ktranslate.chf.kkc.delivery_metrics_nr) AS 'delivery_metrics_nr',
 latest(kentik.ktranslate.chf.kkc.delivery_logs_nr) AS 'delivery_logs_nr',
 latest(kentik.ktranslate.chf.kkc.delivery_wins_nr) AS 'delivery_wins_nr',
 latest(kentik.ktranslate.chf.kkc.device_metrics) AS 'device_metrics',
