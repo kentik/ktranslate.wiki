@@ -120,7 +120,7 @@ Additionally, you can capture the latest performance metrics of ktranslate from 
 |               Metric Name              |                                       Description                                       |
 |:--------------------------------------:|:---------------------------------------------------------------------------------------:|
 | baseserver_healthcheck_execution_total | Rate of internal health checks; Shows mostly that things are not deadlocked             |
-| delivery_bytes_nr                      | Rate of bytes/sec sent to NR                                                            |
+| delivery_metrics_nr                      | Rate of bytes/sec sent to NR                                                            |
 | delivery_logs_nr                       | Rate of logs sent to New Relic                                                          |
 | delivery_wins_nr                       | Rate of 200 HTTP codes received from sending metrics and events to NR                   |
 | device_metrics                         | Rate of SNMP polling of device level metrics                                            |
