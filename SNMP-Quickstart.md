@@ -27,7 +27,7 @@ Copy the SNMP config file to your local `$HOME` directory for your docker user a
 ```shell
 cd .
 id=$(docker create kentik/ktranslate:v2)
-docker cp $id:/etc/snmp-base.yaml .
+docker cp $id:/etc/ktranslate/snmp-base.yaml .
 docker rm -v $id
 ```
 
