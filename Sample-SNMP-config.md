@@ -89,7 +89,7 @@ devices:
 
 </details>
 
-***Note you can optionally provide an array of external files with device config information instead of adding them directly to the base file***
+Note you can optionally provide an array of external files with device config information instead of adding them directly to the base file
 
 <details>
   <summary>Optional "devices.yaml" Example:</summary>
@@ -115,6 +115,24 @@ deviceOne:
     owning_team: net_eng
     environment: production
 ```
+
+</details>
+
+During the discovery process, the value of `provider` is set based on matching of the known `mib_profile` and `oid`. If there is not a good match, the value defaults to `kentik-default` so we don't create improper entities in the New Relic UI. This value can be manually overriden in the device config block, but care should be taken during subsequent discoveries to ensure `replace_devices` is set to `false` so you don't accidentally reset all of your device settings.
+
+Note that setting this value will create an entity in New Relic, but the default metrics and dashboard of that entity still depend on certain telemetry being present. For example, if you set a device to `kentik-router`, but you don't have a MIB profile setup to collect CPU and Memory utilization telemetry from SNMP; then your associated entity in New Relic will have blank charts.
+
+<details>
+  <summary>Currently Supported Values for "provider"</summary>
+
+* `kentik-default`
+* [kentik-firewall](https://github.com/newrelic/entity-definitions/tree/main/definitions/ext-firewall)
+* [kentik-nas](https://github.com/newrelic/entity-definitions/tree/main/definitions/ext-nas)
+* [kentik-pdu](https://github.com/newrelic/entity-definitions/tree/main/definitions/ext-pdu)
+* [kentik-router](https://github.com/newrelic/entity-definitions/tree/main/definitions/ext-router)
+* [kentik-switch](https://github.com/newrelic/entity-definitions/tree/main/definitions/ext-switch)
+* [kentik-ups](https://github.com/newrelic/entity-definitions/tree/main/definitions/ext-ups)
+* [kentik-wap](https://github.com/newrelic/entity-definitions/tree/main/definitions/ext-access_point)
 
 </details>
 
@@ -174,7 +192,7 @@ discovery:
 ```
 </details>
 
-***Note you can optionally provide an external file with CIDR information instead of adding them directly to the base file***
+Note you can optionally provide an external file with CIDR information instead of adding them directly to the base file
 
 <details>
   <summary>Optional "cidrs.yaml" Example:</summary>
