@@ -28,7 +28,7 @@ docker run \
  -e NEW_RELIC_API_KEY=NRII-$NR_TOKEN \
  -e KENTIK_API_TOKEN=$KENTIK_TOKEN \
  -p 8082:8082 \
- --host=net \
+ --net=host \
  -name ktranslate \
  kentik/ktranslate:v2 \
   -nr_account_id $NR_ACCOUNT_ID \
