@@ -1,12 +1,164 @@
-snmp.yaml: 
+## Overview
+
+This page serves as an example of the various configuration options available in the [snmp-base.yaml]() config file used for ktranslate to poll for SNMP and receive SNMP Traps.
+
+<details>
+  <summary>Aggregated "snmp-base.yaml" Example:</summary>
 
 ```yaml
-devices: "@devices.yaml"
+devices:
+  deviceOne:
+    device_name: router123
+    device_ip: 10.10.0.201
+    oid: .1.3.6.1.4.1.2636.1.1.1.2.21.0
+    snmp_comm: public
+    poll_time_sec: 300
+    user_tags:
+      owning_team: net_eng
+      environment: production
 trap:
   listen: 127.0.0.1:162
-  community: hello
+  community: public
   version: ""
   transport: ""
+discovery:
+  cidrs:
+  - 10.10.0.0/24
+  - 10.20.0.0/24
+  - 192.168.0.21/32
+  debug: false
+  ports:
+  - 161
+  - 1161
+  default_communities:
+  - public
+  default_v3: null
+  add_devices: true
+  threads: 4
+  use_snmp_v1: false
+  replace_devices: true
+global:
+  poll_time_sec: 300
+  timeout_ms: 5000
+  retries: 0
+  mibs_enabled:
+  - IF-MIB
+  drop_if_outside_poll: false
+  mib_profile_dir: profiles
+```
+
+</details>
+
+## Devices Config Section
+
+|     Config Item      | Required? | Description |
+|:---------------------:|:-----------:|-----------|
+| device_name           |     Y      | Name of the device to report to New relic             |
+| device_ip             |     Y      | IP to send SNMP queries to            |
+| port                  |     N      | Port to send SNMP queries to (Default: 161)            |
+| provider              |     N      | Value used during [entity synthesis](https://github.com/newrelic/entity-definitions) for New Relic             |
+| mib_profile           |     N      | Which [SNMP Profile](https://github.com/kentik/ktranslate/tree/main/profiles/kentik_snmp) file was associated with this device during discovery based on its sysOID   |
+| snmp_comm             |     Y*     | SNMPv1/2c community string to use. *Set this OR snmp_v3 if using SNMPv3*              |
+| use_snmp_v1           |     N      | Boolean indicator that enables SNMPv1 (Default: false)            |
+| snmp_v3               |     N      | SNMPv3 authentication [config](https://github.com/kentik/ktranslate/wiki/Sample-SNMP-config)       |
+| poll_time_sec         |     N      | Optional override of global polling frequency, in seconds (Default: 60)           |
+| timeout_ms            |     N      | Optional override of global polling timeout, in milliseconds (Default: 5000)            |
+| retries               |     N      | Optional override of global number of retries to attempt (Default: 0)        |
+| last_checked          |     N      | Timestamp that this device was last discovered by ktranslate           |
+| oid                   |     Y      | sysOID for this device             |
+| description           |     N      | Human-readable description of this device            |
+| discovered_mibs       |     N      | List of MIBs from our known [SNMP Profiles](https://github.com/kentik/ktranslate/tree/main/profiles/kentik_snmp) this device can respond to found during discovery by ktranslate            |
+| debug                 |     N      | Runs SNMP polling in debug mode (Default: false)       |
+| user_tags             |     N      | Additional key:value pair attributes to decorate all metrics from this device with     |
+
+<details>
+  <summary>"devices" Config Example:</summary>
+
+```yaml
+devices:
+  deviceOne:
+    device_name: router123
+    device_ip: 10.10.0.201
+    oid: .1.3.6.1.4.1.2636.1.1.1.2.21.0
+    snmp_comm: public
+    poll_time_sec: 300
+    user_tags:
+      owning_team: net_eng
+      environment: production
+```
+
+</details>
+
+***Note you can optionally provide an array of external files with device config information instead of adding them directly to the base file***
+
+<details>
+  <summary>Optional "devices.yaml" Example:</summary>
+
+Config Snippet: 
+
+```yaml
+devices: 
+  - "@networking-devices.yaml"
+  - "@security-devices.yaml"
+```
+
+File Example: 
+
+```yaml
+deviceOne:
+  device_name: router123
+  device_ip: 10.10.0.201
+  oid: .1.3.6.1.4.1.2636.1.1.1.2.21.0
+  snmp_comm: public
+  poll_time_sec: 300
+  user_tags:
+    owning_team: net_eng
+    environment: production
+```
+
+</details>
+
+## Trap Config Section
+
+| Config Item | Required? |                        Description                       |
+|-------------|:---------:|----------------------------------------------------------|
+| listen      |     Y     | Listening IP:Port for receiving SNMP Traps               |
+| community   |     N     | SNMP community string for receiving SNMP Traps           |
+| version     |     N     | SNMP version to use [v1\|v2c] (Default: v2c)             |
+| transport   |     N     | SNMP transport protocol to use [TCP\|UDP] (Default: UDP) |
+
+<details>
+  <summary>"trap" Config Example:</summary>
+
+```yaml
+trap:
+  listen: 127.0.0.1:162
+  community: public
+  version: ""
+  transport: ""
+```
+
+</details>
+
+## Discovery Config Section
+
+|     Config Item     | Required? |                                                            Description                                                           |
+|---------------------|:---------:|----------------------------------------------------------------------------------------------------------------------------------|
+| cidrs               |     Y     | Array of target IP ranges (or optional external file) in CIDR notation *Can use /32 to force SNMP poll without first testing with ICMP echo*                 |
+| ports               |     Y     | Array of target ports to scan during SNMP polling                                                                                |
+| default_communities |     Y     | Array of SNMPv1/v2c community strings to scan during SNMP polling; This array is evaluated in order and discovery will accept the first passing community *Set this OR default_v3 if using SNMPv3*                       |
+| default_v3          |     N     | SNMPv3 config to scan during SNMP polling                                                                                        |
+| use_snmp_v1         |     N     | Boolean indicator for use of SNMPv1 during discovery (Default: false)                                                            |
+| add_devices         |     Y     | Boolean indicator for adding discovered devices to `devices` segment of config file (Default: true)                              |
+| add_mibs            |     Y     | Boolean indicator for adding discovered MIBs to `global.mibs_enabled` segment of config file (Default: true)                     |
+| replace_devices     |     Y     | Boolean indicator for replacing discovered devices if they already exist in the `devices` segment of config file (Default: true) |
+| debug               |     N     | Boolean indicator to enable `debug` level logging during discovery (Default: false)                                              |
+| threads             |     Y     | Integer limit of threads to use during discovery *Should be less than the number of cores available to the container*            |
+
+<details>
+  <summary>"discovery" Config Example:</summary>
+
+```yaml
 discovery:
   cidrs: "@cidrs.yaml"
   debug: false
@@ -19,39 +171,45 @@ discovery:
   threads: 4
   use_snmp_v1: false
   replace_devices: true
-global:
-  poll_time_sec: 60
-  drop_if_outside_poll: false
-  mib_profile_dir: profiles
-  pymib_profile_dir: ""
-  mibs_db: ""
-  mibs_enabled:
-  - IF-MIB
-  timeout_ms: 3000
-  retries: 0
 ```
+</details>
 
-devices.yaml:
+***Note you can optionally provide an external file with CIDR information instead of adding them directly to the base file***
+
+<details>
+  <summary>Optional "cidrs.yaml" Example:</summary>
+
+Config Snippet:
 
 ```yaml
-deviceOne:
-  device_ip: 10.10.0.201
-  oid: .1.3.6.1.4.1.21695.1.10.7.2.1.2.0
-  snmp_comm: public
-  poll_time_sec: 300    # Optional override of global interval
-  user_tags:
-    key1: val1
-    key2: val2
+discovery:
+  cidrs: "@cidrs.yaml"
 ```
 
-cidrs.yaml:
+File Example: 
 
 ```yaml
 - 10.10.0.0/24
 - 10.20.0.0/24
+- 192.168.0.21/32
 ```
 
-Example v3 config:
+</details>
+
+## SNMPv3 Config Section
+
+|        Config Item        | Required? |                    Description                    |
+|---------------------------|:---------:|---------------------------------------------------|
+| user_name                 |     Y     | User name for SNMPv3 authentication               |
+| authentication_protocol   |     Y     | SNMPv3 authentication protocol [NoAuth\|MD5\|SHA] |
+| authentication_passphrase |     N     | SNMPv3 authentication passphrase                  |
+| privacy_protocol          |     Y     | SNMPv3 privacy protocol [AuthNoPriv\|DES\|AES]    |
+| privacy_passphrase        |     N     | SNMPv3 privacy passphrase                         |
+| context_engine_id         |     N     | SNMPv3 Context EngineID                           |
+| context_name              |     N     | SNMPv3 Context Name                               |
+
+<details>
+  <summary>Optional "SNMPv3" Config Example:</summary>
 
 ```yaml
   default_v3:
@@ -61,3 +219,31 @@ Example v3 config:
     privacy_protocol: AES
     privacy_passphrase: passPrivacy
 ```
+
+</details>
+
+## Global Config Section
+|      Config Item     | Required? |                                                       Description                                                      |
+|----------------------|:---------:|------------------------------------------------------------------------------------------------------------------------|
+| poll_time_sec        |     Y     | Poll device metrics on this interval (Default: 300)                                                                    |
+| timeout_ms           |     Y     | Timeout queries after this long (Default: 5000)                                                                        |
+| retries              |     Y     | Retry failed polls this many times (Default: 0)                                                                        |
+| mibs_enabled         |     Y     | Array of all active MIBs ktranslate will poll; polling will only occur if the MIB is valid for a given device          |
+| drop_if_outside_poll |     N     | If the complete polling of metrics takes longer than `poll_time_sec`, drop all values from this cycle (Default: false) |
+| mib_profile_dir      |     N     | Directory to find curated MIB profiles                                                                                 |
+
+<details>
+  <summary>"global" Config Example:</summary>
+
+```yaml
+global:
+  poll_time_sec: 300
+  timeout_ms: 5000
+  retries: 0
+  mibs_enabled:
+  - IF-MIB
+  drop_if_outside_poll: false
+  mib_profile_dir: profiles
+```
+
+</details>
