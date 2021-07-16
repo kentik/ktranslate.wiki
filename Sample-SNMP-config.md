@@ -70,7 +70,8 @@ global:
 | discovered_mibs       |     N      | List of MIBs from our known [SNMP Profiles](https://github.com/kentik/ktranslate/tree/main/profiles/kentik_snmp) this device can respond to found during discovery by ktranslate            |
 | debug                 |     N      | Runs SNMP polling in debug mode (Default: false)       |
 | user_tags             |     N      | Additional key:value pair attributes to decorate all metrics from this device with     |
-
+| match_attributes      |     N      | attribute:regex pairs to whitelist metrics. Only matching attributes are sent.    |
+| monitor_admin_shut    |     N      | Boolean. If true, monitor shut interfaces also. Defaults to false. | 
 <details>
   <summary>"devices" Config Example:</summary>
 
@@ -85,6 +86,8 @@ devices:
     user_tags:
       owning_team: net_eng
       environment: production
+    match_attributes:
+      if_Description: "^igb|^eth"
 ```
 
 </details>
