@@ -26,7 +26,7 @@ docker run \
  -e NEW_RELIC_API_KEY=NRII-$NR_TOKEN \
  -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
  --net=host \
- -name ktranslate \
+ --name ktranslate \
  kentik/ktranslate:v2 \
   -nr_account_id $NR_ACCOUNT_ID \
   -metrics=jchf \
