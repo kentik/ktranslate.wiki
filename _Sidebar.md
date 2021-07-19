@@ -4,6 +4,3 @@
 
 ### Firehose Overview
 * [Firehose - Quickstart](https://github.com/kentik/ktranslate/wiki/Firehose-Quickstart)
-
-### Examples
-* [Example Configurations](https://github.com/kentik/ktranslate/wiki/Example-Configurations)
