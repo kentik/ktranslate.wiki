@@ -24,15 +24,17 @@ Send netflow/sflow data with:
 ```
 docker run \
  -e NEW_RELIC_API_KEY=NRII-$NR_TOKEN \
- -p 8082:8082 \
+ -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
  --net=host \
  -name ktranslate \
  kentik/ktranslate:v2 \
   -nr_account_id $NR_ACCOUNT_ID \
   -metrics=jchf \
+  -snmp=/snmp-base.yaml \
   -tee_logs=true \
   -nf.source=netflow5 \
   -nf.port=9995 \
+  -snmp_flow_only=true \
   nr1.flow
 ```
 
