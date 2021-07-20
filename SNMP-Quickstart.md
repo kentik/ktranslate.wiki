@@ -81,8 +81,8 @@ docker run -ti --name ktranslate-snmp --rm --net=host \
 
 ```shell
 docker run -d --name ktranslate-snmp --restart unless-stopped --net=host \
-  -e NEW_RELIC_API_KEY=$NR_INSIGHTS_INSERT_KEY  \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
+  -e NEW_RELIC_API_KEY=$NR_INSIGHTS_INSERT_KEY  \
   kentik/ktranslate:v2 \
     -snmp /snmp-base.yaml \
     -compression=gzip \
