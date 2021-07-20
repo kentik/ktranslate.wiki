@@ -80,6 +80,7 @@ docker run -d --name ktranslate-sflow --restart unless-stopped --net=host \
 
 * `-max_threads` -- set this to allow ktranslate to process higher volumes of flow. A rule of thumb is 1 thread for every 2k flows per second (fps) of flow sent.
 * `-sample_rate=100` -- set this to change the default sample rate at which flows are passed to New Relic events and/or set the sample rate for flow types that don't expose their rate by default
+* `-nf.workers=1` -- set this to override the number of workers used in processing udp packets. Use 1 worker for every 4k of flows per second (fps) of flow sent.
 * `-nf.port` -- set this to override the default `9995` listening port for incoming flow packets
 * `-listen` -- set this to override the default `8082` port used by ktranslate to expose health metrics *(used when running multiple `ktranslate` containers on a single host)*
 * `-metalisten` -- set this to override the default `8083` port used by ktranslate to expose metadata *(used when running multiple `ktranslate` containers on a single host)*
