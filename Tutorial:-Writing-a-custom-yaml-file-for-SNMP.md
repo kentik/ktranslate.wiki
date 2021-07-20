@@ -61,6 +61,30 @@ metrics:
 
 Ktranslate will poll each of these oids and create metrics called `kentik.snmp.panSessionUtilization` and `kentik.snmp.panSessionMax`
 
+Tables are supported as follows:
+
+```
+  - MIB: PAN-ENTITY-EXT-MIB
+    table:
+      OID: 1.3.6.1.4.1.25461.1.1.7.1.2.1
+      name: panEntityFRUModuleTable
+    symbols:
+      - OID: 1.3.6.1.4.1.25461.1.1.7.1.2.1.1.1
+        name: panEntryFRUModulePowerUsed
+      - OID: 1.3.6.1.4.1.25461.1.1.7.1.2.1.1.2
+        name: panEntryFRUModuleNumPorts
+    metric_tags:
+      - MIB: ENTITY-MIB
+        column:
+          OID: 1.3.6.1.2.1.47.1.1.1.1.2
+          name: entPhysicalDescr
+        table: entPhysicalTable
+        tag: entity_description
+```
+
+This will create metrics `kentik.snmp.panEntryFRUModulePowerUsed` and `kentik.snmp.panEntryFRUModuleNumPorts`. Furthermore, the attribute `entPhysicalDescr` will be added to these metrics. 
+
+The final result for this mib is at https://github.com/kentik/ktranslate/blob/main/config/profiles/kentik_snmp/palo_alto/palo-alto.yml.
 
 
 
