@@ -40,7 +40,7 @@ Edit the SNMP config file (`snmp-base.yaml`) with your preferred text editor, se
 Run a discovery on SNMP devices based on the CIDR and Community String values you've configured:
 
 ```shell
-docker run -ti --name ktranslate --rm --net=host \
+docker run -ti --name ktranslate-discovery --rm --net=host \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
   kentik/ktranslate:v2 \
     -snmp /snmp-base.yaml \
@@ -67,7 +67,7 @@ Lastly, start `ktranslate` to run in background and poll target devices:
 ## Example: Output to JSON
 
 ```shell
-docker run -ti --name ktranslate --rm --net=host \
+docker run -ti --name ktranslate-snmp --rm --net=host \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
   kentik/ktranslate:v2 \
     -snmp=/snmp-base.yaml \
@@ -80,7 +80,7 @@ docker run -ti --name ktranslate --rm --net=host \
 *This will require you have your New Relic [Account ID](https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/account-id/) and [Insights Insert Key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#insights-insert-key), replacing `$NR_INSIGHTS_INSERT_KEY` and `$NR_ACCOUNT_ID` in this command, respectively*
 
 ```shell
-docker run -d --name ktranslate \
+docker run -d --name ktranslate-snmp --restart unless-stopped --net=host \
   -e NEW_RELIC_API_KEY=$NR_INSIGHTS_INSERT_KEY  \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
   kentik/ktranslate:v2 \
@@ -99,7 +99,7 @@ docker run -d --name ktranslate \
 
 ## Logs
 
-Get logs with `docker logs ktranslate`
+Get logs with `docker logs ktranslate-snmp`
 
 Logs are also sent to New Relic using the `--tee_logs=true` argument during deployment of the container. You can find them in the New Relic Logs UI with this search: 
 
