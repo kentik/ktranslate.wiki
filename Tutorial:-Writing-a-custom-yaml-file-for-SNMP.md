@@ -86,6 +86,31 @@ This will create metrics `kentik.snmp.panEntryFRUModulePowerUsed` and `kentik.sn
 
 The final result for this mib is at https://github.com/kentik/ktranslate/blob/main/config/profiles/kentik_snmp/palo_alto/palo-alto.yml.
 
+### Enums
+
+Some snmp values come back as enumerated integers. For example, look at http://oidref.com/1.3.6.1.4.1.318.1.1.12.2.3.1.1.3 which describes a PDU. From the description: 
+
+```
+Getting this OID will return the phase/bank load state.
+
+phaseLoadNormal(1) indicates that the phase/bank is
+operating properly within the rPDULoadConfigLowLoadThreshold
+and rPDULoadConfigNearOverloadThreshold OID values.
+```
+
+To encode this in the yaml file, add an `enum` block:
+
+```
+      - OID: 1.3.6.1.4.1.318.1.1.12.2.3.1.1.3
+        name: rPDULoadStatusLoadState
+        enum:
+          phaseLoadNormal: 1
+          phaseLoadLow: 2
+          phaseLoadNearOverload: 3
+          phaseLoadOverload: 4
+```
+
+This creates the metric `kentik.snmp.rPDULoadStatusLoadState`. It will be a gauge with a value of 1-4. There will also be an attribute `rPDULoadStatusLoadState` which is the string version of this value. 
 
 
 
