@@ -112,9 +112,30 @@ To encode this in the yaml file, add an `enum` block:
 
 This creates the metric `kentik.snmp.rPDULoadStatusLoadState`. It will be a gauge with a value of 1-4. There will also be an attribute `rPDULoadStatusLoadState` which is the string version of this value. 
 
+### Running
 
+Now you have your `aw some-custom-mib.yaml` file. Add it to a directory `my_custom_profiles`
 
+Launch ktranslate with a new docker flag:
 
+```
+-v `pwd`/my_custom_profiles:/etc/profiles/my_custom_profiles
+```
 
+For example
+
+```
+docker run -ti --name ktranslate --rm --net=host \
+  -v `pwd`/my_custom_profiles:/etc/profiles/my_custom_profiles
+  -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
+  kentik/ktranslate:v2 \
+    -snmp=/snmp-base.yaml \
+    -log_level=info \
+    -format=json 
+```
+
+### yaml or yml?
+
+Doesn't matter! Pick one and stick to it. 
 
 
