@@ -114,9 +114,7 @@ This creates the metric `kentik.snmp.rPDULoadStatusLoadState`. It will be a gaug
 
 ### Running
 
-Now you have your `aw some-custom-mib.yaml` file. Add it to a directory `my_custom_profiles`
-
-Launch ktranslate with a new docker flag:
+Now you have your `awesome-custom-mib.yaml` file. Add it to a directory `my_custom_profiles` and launch ktranslate with a new docker flag:
 
 ```
 -v `pwd`/my_custom_profiles:/etc/profiles/my_custom_profiles
