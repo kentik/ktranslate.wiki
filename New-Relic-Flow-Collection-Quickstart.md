@@ -70,6 +70,7 @@ docker run -d --name ktranslate-sflow --restart unless-stopped --net=host \
   -metrics=jchf \
   -log_level=info \
   -tee_logs=true \
+  -snmp_flow_only=true \
   -nf.source=sflow \
   nr1.flow
 ```
