@@ -112,6 +112,23 @@ To encode this in the yaml file, add an `enum` block:
 
 This creates the metric `kentik.snmp.rPDULoadStatusLoadState`. It will be a gauge with a value of 1-4. There will also be an attribute `rPDULoadStatusLoadState` which is the string version of this value. 
 
+### Interface or Device?
+
+Metrics are separated into interface and device level one. Interface level metrics have names which start with `if`. As a user, these are treated the same. 
+
+### Tags
+
+Sometimes you will want to change the name of the metric. Use a `tag:` field to accomplish this. [For example:](https://github.com/kentik/ktranslate/blob/main/config/profiles/kentik_snmp/cisco/cisco-all-devices.yml#L80):
+
+```
+      - OID: 1.3.6.1.4.1.9.9.109.1.1.1.1.7
+        name: cpmCPUTotal1minRev
+        tag: CPU
+```
+
+Rather than creating a metric `kentik.snmp.cpmCPUTotal1minRev`, the metric will be `kentik.snmp.CPU`.
+
+
 ### Running
 
 Now you have your `awesome-custom-mib.yaml` file. Add it to a directory `my_custom_profiles` and launch ktranslate with a new docker flag:
@@ -120,7 +137,7 @@ Now you have your `awesome-custom-mib.yaml` file. Add it to a directory `my_cust
 -v `pwd`/my_custom_profiles:/etc/profiles/my_custom_profiles
 ```
 
-For example
+For example:
 
 ```
 docker run -ti --name ktranslate --rm --net=host \
@@ -131,6 +148,48 @@ docker run -ti --name ktranslate --rm --net=host \
     -log_level=info \
     -format=json 
 ```
+
+
+***Don't forget to add any new mibs into your `snmp-base.yaml` file in the `mibs_enabled:` section.***
+
+
+Verify that these are working by first looking for the log line like
+
+```
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate Found profile for 1.3.6.1.4.1.9.12.3.1.3.1812: cisco-nexus.yml
+```
+
+This should list both the sysoid used and yaml file matched. Next, you'll see a list of custom metadata:
+
+```
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Custom device metadata
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart    -> : 1.3.6.1.2.1.1.2.0 -> sysObjectID
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart    -> : 1.3.6.1.2.1.1.5.0 -> sysName
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart    -> : 1.3.6.1.2.1.1.1.0 -> sysDescr
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Custom interface metadata
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart    -> : 1.3.6.1.2.1.31.1.1.1.15 -> ifHighSpeed
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart    -> : 1.3.6.1.2.1.31.1.1.1.1 -> ifName
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart    -> : 1.3.6.1.2.1.31.1.1.1.18 -> ifAlias
+```
+
+Metadata are the values defined in a `metric_tags` section. 
+
+Lastly, you will see:
+
+```
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Adding custom interface metadata oid: 1.3.6.1.2.1.31.1.1.1.1 -> ifName
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Adding interface metric .1.3.6.1.2.1.31.1.1.1.13 -> ifHCOutBroadcastPkts
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Adding interface metric .1.3.6.1.2.1.2.2.1.8 -> ifOperStatus
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Adding interface metric .1.3.6.1.2.1.2.2.1.13 -> ifInDiscards
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Adding interface metric .1.3.6.1.2.1.2.2.1.20 -> ifOutErrors
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Using custom interface metric set
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Adding device metric .1.3.6.1.4.1.9.9.305.1.1.1 -> CPU
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Adding device metric .1.3.6.1.4.1.9.9.305.1.1.2.0 -> MemoryUtilization
+2021-07-20T15:29:31.542 ktranslate(294299) [Info] KTranslate>bart Adding device metric .1.3.6.1.2.1.7.8.0 -> udpHCInDatagrams
+```
+
+This is the applied set of metrics which will be polled. 
+
 
 ### yaml or yml?
 
