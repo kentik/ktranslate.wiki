@@ -50,7 +50,7 @@ devices:
 Select which type of flow you want to listen to. Options are `ipfix`, `netflow5`, `netflow9`, `sflow`. (*For Juniper's `jFlow`, use `netflow5`*)
 
 
-Start `ktranslate` to run in background and listen for flow. 
+Start `ktranslate` to run in background and listen for flow. **`ktranslate` containers can only listen for a single flow type. If you need to handle multiple types, each will require their own container**
 
 *This will require you have your New Relic [Account ID](https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/account-id/) and [Insights Insert Key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#insights-insert-key), replacing `$NR_INSIGHTS_INSERT_KEY` and `$NR_ACCOUNT_ID` in this command, respectively.*
 
