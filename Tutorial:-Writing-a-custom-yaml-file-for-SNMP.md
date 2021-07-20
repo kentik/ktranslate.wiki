@@ -118,7 +118,7 @@ Metrics are separated into interface and device level one. Interface level metri
 
 ### Tags
 
-Sometimes you will want to change the name of the metric. Use a `tag:` field to accomplish this. [For example:](https://github.com/kentik/ktranslate/blob/main/config/profiles/kentik_snmp/cisco/cisco-all-devices.yml#L80):
+Sometimes you will want to change the name of the metric. Use a `tag:` field to accomplish this. [For example](https://github.com/kentik/ktranslate/blob/main/config/profiles/kentik_snmp/cisco/cisco-all-devices.yml#L80):
 
 ```
       - OID: 1.3.6.1.4.1.9.9.109.1.1.1.1.7
