@@ -67,6 +67,7 @@ docker run -d --name ktranslate-sflow --restart unless-stopped --net=host \
  -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
  -e NEW_RELIC_API_KEY=$INSERT_API_KEY \
  kentik/ktranslate:v2 \
+  -snmp /snmp-base.yaml \
   -nr_account_id=$NR_ACCOUNT_ID \
   -metrics=jchf \
   -log_level=info \
@@ -96,6 +97,7 @@ docker run -d --name ktranslate-sflow --restart unless-stopped --net=host \
 docker run -d --name ktranslate-sflow --net=host \
  -e NEW_RELIC_API_KEY=$INSERT_API_KEY \
  kentik/ktranslate:v2 \
+  -snmp /snmp-base.yaml \
   -nr_account_id=$NR_ACCOUNT_ID \
   -metrics=jchf \
   -log_level=info \
@@ -111,6 +113,7 @@ docker run -d --name ktranslate-sflow --net=host \
 docker run -d --name ktranslate-netflow9 --net=host \
  -e NEW_RELIC_API_KEY=$INSERT_API_KEY \
  kentik/ktranslate:v2 \
+  -snmp /snmp-base.yaml \
   -nr_account_id=$NR_ACCOUNT_ID \
   -metrics=jchf \
   -log_level=info \
