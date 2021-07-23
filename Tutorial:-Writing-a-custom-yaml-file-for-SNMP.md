@@ -195,4 +195,38 @@ This is the applied set of metrics which will be polled.
 
 Doesn't matter! Pick one and stick to it. 
 
+### Auto-generation
 
+If you have an existing .MIB file, ktranslate can automatically convert it to a `yaml` version. Follow these steps:
+
+* Install [pysmi](https://github.com/etingof/pysmi). (`pip install pysmi`)
+* Install [librenms](https://github.com/librenms/librenms). (`git clone https://github.com/librenms/librenms.git`)
+* Download your MIB target file. Place into `/tmp/snmp_in` directory. Create `/tmp/snmp_out` directory also.
+Use [ZSCALER-NSS-MIB](https://help.zscaler.com/downloads/zia/documentation-knowledgebase/analytics/snmp-mibs/about-the-zscaler-snmp-mibs/zscaler-nss-mib.mib)  as a test if you need one.
+
+* Run mibdump:
+```
+mibdump.py --mib-source=file:///path/to/src/librenms/mibs --mib-source=file:///tmp/snmp_in --generate-mib-texts --ignore-errors  --destination-format json --destination-directory=/tmp/snmp_out MY_MIB_NAME
+```
+
+For example, using mib ZSCALER-NSS-MIB and assuming that librenms is at `/home/me/src/librenms`:
+```
+mibdump.py --mib-source=file:///home/me/src/librenms/mibs --mib-source=file:///tmp/snmp_in --generate-mib-texts --ignore-errors  --destination-format json --destination-directory=/tmp/snmp_out ZSCALER-NSS-MIB
+```
+* Verify that `/tmp/snmp_out/ZSCALER-NSS-MIB.json` exists
+
+* Convert to yaml
+```
+docker run --rm -v /tmp/snmp_out:/snmp_out kentik/ktranslate:v2 -snmp /etc/ktranslate/snmp-base.yaml -snmp_json2yaml /snmp_out/MY_MIB_NAME.json
+```
+
+For example, using ZSCALER-NSS-MIB:
+```
+docker run --rm -v /tmp/snmp_out:/snmp_out kentik/ktranslate:v2 -snmp /etc/ktranslate/snmp-base.yaml -snmp_json2yaml /snmp_out/ZSCALER-NSS-MIB.json
+```
+* The final yaml file is at `/tmp/snmp_out/ZSCALER-NSS-MIB.yaml`.
+
+**NOTE: human checking is still needed. Notably, you will need to:**
+
+1) Add an `extends:` section.
+2) Ensure that the `sysobjectid:` section is present and sane.
