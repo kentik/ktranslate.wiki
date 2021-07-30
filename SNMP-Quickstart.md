@@ -97,7 +97,7 @@ docker run -d --name ktranslate-snmp --restart unless-stopped --net=host \
 
 # Troubleshooting
 
-## EU region. 
+## EU Region Accounts
 
 To send data to the EU region, the following flag needs to be added to the docker command: `-nr_region=EU`
 
