@@ -29,7 +29,6 @@ cd .
 id=$(docker create kentik/ktranslate:v2)
 docker cp $id:/etc/ktranslate/snmp-base.yaml .
 docker rm -v $id
-chmod 666 snmp-base.yaml
 ```
 
 # Step 3
@@ -42,6 +41,7 @@ Run a discovery on SNMP devices based on the CIDR and Community String values yo
 
 ```shell
 docker run -ti --name ktranslate-discovery --rm --net=host \
+  --user `id -u`:`id -g` \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
   kentik/ktranslate:v2 \
     -snmp /snmp-base.yaml \
