@@ -22,13 +22,14 @@ docker pull kentik/ktranslate:v2
 
 # Step 2
 
-Copy the SNMP config file to your local `$HOME` directory for your docker user and discard the container:
+Copy the SNMP config file to your local `$HOME` directory for your docker user, discard the container, and update the permissions on the file:
 
 ```shell
 cd .
 id=$(docker create kentik/ktranslate:v2)
 docker cp $id:/etc/ktranslate/snmp-base.yaml .
 docker rm -v $id
+chmod 666 snmp-base.yaml
 ```
 
 # Step 3
