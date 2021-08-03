@@ -86,14 +86,12 @@ docker run -d --name ktranslate-snmp --restart unless-stopped --net=host \
   -e NEW_RELIC_API_KEY=$NR_INSIGHTS_INSERT_KEY  \
   kentik/ktranslate:v2 \
     -snmp /snmp-base.yaml \
-    -compression=gzip \
-    -sinks=new_relic \
     -nr_account_id=$NR_ACCOUNT_ID \
     -log_level=info \
     -metrics=jchf \
     -tee_logs=true \
-    -max_flows_per_message=100 \
-    -format=new_relic_metric 
+    nr1.snmp 
+
 ```
 
 # Troubleshooting
