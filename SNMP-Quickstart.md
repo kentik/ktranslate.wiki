@@ -149,3 +149,16 @@ WHERE provider = 'kentik-agent'
 AND instrumentation.name = 'heartbeat'
 LIMIT MAX
 ```
+## snmpwalk
+
+KTranslate can perform an snmpwalk to verify connectivity of a device or get more info about what mibs it supports. Assuming that a device named `my_device` has been discovered, walk it with:
+
+```shell
+docker run -ti --name ktranslate-discovery --rm --net=host \
+  -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
+  kentik/ktranslate:v2 \
+    -snmp /snmp-base.yaml \
+    -log_level info \
+    -snmp_do_walk my_device \
+    -snmp_walk_oid .1.3.6.1 
+```
