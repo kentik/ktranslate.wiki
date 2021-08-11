@@ -80,6 +80,8 @@ docker run -ti --name ktranslate-snmp --rm --net=host \
 
 *This will require you have your New Relic [Account ID](https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/account-id/) and [Insights Insert Key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#insights-insert-key), replacing `$NR_INSIGHTS_INSERT_KEY` and `$NR_ACCOUNT_ID` in this command, respectively*
 
+*Note! This will not work with a Free Tier Account. Upgrade to a paid account to proceed.*
+
 ```shell
 docker run -d --name ktranslate-snmp --restart unless-stopped --net=host \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
