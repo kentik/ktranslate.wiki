@@ -72,6 +72,7 @@ global:
 | user_tags             |     N      | Additional key:value pair attributes to decorate all metrics from this device with     |
 | match_attributes      |     N      | attribute:regex pairs to whitelist metrics. Only matching attributes are sent.    |
 | monitor_admin_shut    |     N      | Boolean. If true, monitor shut interfaces also. Defaults to false. | 
+| no_use_bulkwalkall    |     N      | Boolean. If true, do not use BulkWalkAll snmp operation. Set `true` if the device doesn't support this. | 
 <details>
   <summary>"devices" Config Example:</summary>
 
