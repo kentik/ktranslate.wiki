@@ -30,7 +30,7 @@ Build a new `snmp-base.yaml` file with your flow devices annotated in the [devic
 
 **You can also add these devices to a pre-existing `snmp-base.yaml` file if you're running `ktranslate` in SNMP mode on the same host**
 
-If your device is already defined for SNMP collection, no further configuration is required and you do not need the `snmp_flow_only` attribute set.
+If your device is already defined for SNMP collection, no further configuration is required and you do not need the `flow_only` attribute set.
 
 Example: 
 
@@ -39,7 +39,7 @@ devices:
   flowDevice:
     device_name: edge-router
     device_ip: 10.10.1.254
-    snmp_flow_only: true
+    flow_only: true
     user_tags:
       owning_team: net_eng
       environment: production
@@ -58,7 +58,7 @@ Start `ktranslate` to run in background and listen for flow. **`ktranslate` cont
 
 * `nf.source` is the type of flow you are listening for
 * `nf.port` is the port number you are sending flows to
-* `snmp_flow_only=true` is the setting which prevents duplicate SNMP polling against devices in case they are already defined for a `ktranslate` container dedicated to SNMP collection
+* `flow_only=true` is the setting which prevents duplicate SNMP polling against devices in case they are already defined for a `ktranslate` container dedicated to SNMP collection
 
 Example for sFlow: 
 
@@ -72,7 +72,7 @@ docker run -d --name ktranslate-sflow --restart unless-stopped --net=host \
   -metrics=jchf \
   -log_level=info \
   -tee_logs=true \
-  -snmp_flow_only=true \
+  -flow_only=true \
   -nf.source=sflow \
   nr1.flow
 ```
@@ -131,15 +131,15 @@ docker run -d --name ktranslate-netflow9 --net=host \
 
 ### A note on SNMP collection
 
-There are various supported configurations available for running `ktranslate` against devices for both SNMP and Flow collection. The usage of the `snmp_flow_only` attribute on both a container level and in the `devices` section of the `snmp-base.yaml` config can be summarized as follows:
+There are various supported configurations available for running `ktranslate` against devices for both SNMP and Flow collection. The usage of the `flow_only` attribute on both a container level and in the `devices` section of the `snmp-base.yaml` config can be summarized as follows:
 
 * If you have multiple containers collecting both SNMP and Flow with `ktranslate`, you'll define your devices in `snmp-base.yaml` following the standards for SNMP polling and they will be automatically matched to their respective flows based on their `device_ip` matching the sampling IP for the flow device. 
-  * Flow Container: `-snmp_flow_only=true`
+  * Flow Container: `-flow_only=true`
   * `snmp-base.yaml`: No setting changes needed
 * If you have multiple containers collecting both SNMP and Flow with `ktranslate`, and you have specific devices where you only want Flow collection and no SNMP polling, you can set them up in their respective device config snippet.
-  * Flow Container: `-snmp_flow_only=true`
-  * `snmp-base.yaml`: `snmp_flow_only: true`
+  * Flow Container: `-flow_only=true`
+  * `snmp-base.yaml`: `flow_only: true`
 * If you are only running containers for Flow collection with `ktranslate` and are not using any dedicated SNMP containers, you'll use the same configuration as above.
-  * Flow Container: `-snmp_flow_only=true`
-  * `snmp-base.yaml`: `snmp_flow_only: true`
+  * Flow Container: `-flow_only=true`
+  * `snmp-base.yaml`: `flow_only: true`
 
