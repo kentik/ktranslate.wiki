@@ -34,7 +34,7 @@ docker run \
   -tee_logs=true \
   -nf.source=netflow5 \
   -nf.port=9995 \
-  -snmp_flow_only=true \
+  -flow_only=true \
   nr1.flow
 ```
 
