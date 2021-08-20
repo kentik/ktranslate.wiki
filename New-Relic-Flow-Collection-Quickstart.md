@@ -26,7 +26,7 @@ docker pull kentik/ktranslate:v2
 
 ## Step 2
 
-Build a new `snmp-base.yaml` file with your flow devices annotated in the [devices config block](https://github.com/kentik/ktranslate/wiki/Sample-SNMP-config#devices-config-section), setting the `snmp_flow_only` attribute to `true` in order to give ktranslate a `device_name` to use for your flow devices instead of using their source IP. 
+Build a new `snmp-base.yaml` file with your flow devices annotated in the [devices config block](https://github.com/kentik/ktranslate/wiki/Sample-SNMP-config#devices-config-section), setting the `flow_only` attribute to `true` in order to give ktranslate a `device_name` to use for your flow devices instead of using their source IP. 
 
 **You can also add these devices to a pre-existing `snmp-base.yaml` file if you're running `ktranslate` in SNMP mode on the same host**
 
