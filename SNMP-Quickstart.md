@@ -132,7 +132,7 @@ Additionally, you can capture the latest performance metrics of ktranslate from 
 | inputq                                 | Rate (msg/sec) of messages recieved over the  last 60 sec from inputs (SNMP, VPC, Flow) |
 | interface_metrics                      | Rate of SNMP polling of interface level metrics                                         |
 | jchfq                                  | Gauge with number of available pre-allocated buffers; Should be ~8,000                  |
-
+| snmp_fail                              | Gauge if SNMP is working. 1 == GOOD, 2 == BAD. Facet by device_name                     |
 
 You can query these in the New Relic One UI with the following NRQL:
 
@@ -145,6 +145,7 @@ latest(kentik.ktranslate.chf.kkc.delivery_logs_nr) AS 'delivery_logs_nr',
 latest(kentik.ktranslate.chf.kkc.delivery_wins_nr) AS 'delivery_wins_nr',
 latest(kentik.ktranslate.chf.kkc.device_metrics) AS 'device_metrics',
 latest(kentik.ktranslate.chf.kkc.inputq) AS 'inputq',
+latest(kentik.ktranslate.chf.kkc.snmp_fail) AS 'snmp_fail',
 latest(kentik.ktranslate.chf.kkc.interface_metrics) AS 'interface_metrics',
 latest(kentik.ktranslate.chf.kkc.jchfq) AS 'jchfq'
 WHERE provider = 'kentik-agent'
