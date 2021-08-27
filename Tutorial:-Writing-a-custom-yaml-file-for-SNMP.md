@@ -84,7 +84,7 @@ Tables are supported as follows:
 
 This will create metrics `kentik.snmp.panEntryFRUModulePowerUsed` and `kentik.snmp.panEntryFRUModuleNumPorts`. Furthermore, the attribute `entPhysicalDescr` will be added to these metrics. 
 
-The final result for this mib is at https://github.com/kentik/ktranslate/blob/main/config/profiles/kentik_snmp/palo_alto/palo-alto.yml.
+The final result for this mib is at https://github.com/kentik/snmp-profiles/blob/main/profiles/kentik_snmp/palo_alto/palo-alto.yml.
 
 ### Enums
 
@@ -128,6 +128,19 @@ Sometimes you will want to change the name of the metric. Use a `tag:` field to 
 
 Rather than creating a metric `kentik.snmp.cpmCPUTotal1minRev`, the metric will be `kentik.snmp.CPU`.
 
+### Hex Encoding
+
+SNMP values are sometimes encoded as a hexadecimal string. These need to be explicitly converted. Set a `conversion` field to supply the needed information. Example:
+
+```
+      - column:
+          OID: 1.3.6.1.2.1.75.1.2.1.1.1
+          name: portIndex
+        tag: port_index
+        conversion: hextoint:BigEndian:uint16
+```
+
+The format is `hextoint`:`BigEndian|LittleEndian`:`uint64|uint32|uint16`. 
 
 ### Running
 
