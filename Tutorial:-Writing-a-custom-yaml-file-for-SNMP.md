@@ -1,7 +1,7 @@
 ## Tutorial: Write a custom yaml file describing a MIB. 
 
 This page will walk through creating a yaml file used for polling a custom set of oids. 
-Ktranslate ships with a built in set of these at https://github.com/kentik/ktranslate/tree/main/config/profiles/kentik_snmp.
+Ktranslate ships with a built in set of these at https://github.com/kentik/snmp-profiles/tree/main/profiles/kentik_snmp.
 
 As a base, we will be using Palo Alto Network's [PAN-COMMON-MIB](https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClaSCAS).
 
