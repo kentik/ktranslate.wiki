@@ -163,5 +163,5 @@ docker run -ti --name ktranslate-discovery --rm --net=host \
     -snmp /snmp-base.yaml \
     -log_level info \
     -snmp_do_walk my_device \
-    -snmp_walk_oid .1.3.6.1 
+    -snmp_walk_oid 1.3.6.1 
 ```
