@@ -147,7 +147,7 @@ Note that setting this value will create an entity in New Relic, but the default
 |-------------|:---------:|----------------------------------------------------------|
 | listen      |     Y     | Listening IP:Port for receiving SNMP Traps               |
 | community   |     N     | SNMP community string for receiving SNMP Traps           |
-| version     |     N     | SNMP version to use [v1\|v2c] (Default: v2c)             |
+| version     |     N     | SNMP version to use: v2c (default) supported today, v3 on roadmap  |
 | transport   |     N     | SNMP transport protocol to use [TCP\|UDP] (Default: UDP) |
 
 <details>
