@@ -17,7 +17,7 @@ docker pull kentik/ktranslate:v2arm64
 docker tag kentik/ktranslate:v2arm64 451031991406.dkr.ecr.us-east-1.amazonaws.com/ktranslate:v2arm64
 docker push 451031991406.dkr.ecr.us-east-1.amazonaws.com/ktranslate:v2arm64
 ```
-`Note:` This image is an ARM based image, not x86. Use `kentik/ktranslate:v2` if you prefer a x86 based image. 
+`Note:` This image is an arm64 based image, not x86. Use `kentik/ktranslate:v2` if you prefer a x86 based image. Both images have the same code. 
 
 Further instructions are [here](https://docs.aws.amazon.com/AmazonECR/latest/userguide/getting-started-cli.html).
 
