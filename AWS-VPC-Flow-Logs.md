@@ -7,7 +7,7 @@ It uses the [ktranslate](https://hub.docker.com/r/kentik/ktranslate) docker imag
 Steps:
 
 1) Enable VPC logs into an S3 bucket. Follow these [instructions](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-s3.html#flow-logs-s3-create-flow-log). 
-Note: Ensure that if using a custom format, the version field is added.  
+`Note:` Ensure that if using a custom format, the version field is added.
 
 2) Create a private ECR registry and upload the kentik/ktranslate:v2arm64 image here. For example, assuming your account ID is `451031991406` and you wish to operate in the `us-east-1` region:
 
@@ -16,6 +16,7 @@ docker pull kentik/ktranslate:v2arm64
 docker tag kentik/ktranslate:v2arm64 451031991406.dkr.ecr.us-east-1.amazonaws.com/ktranslate:v2arm64
 docker push 451031991406.dkr.ecr.us-east-1.amazonaws.com/ktranslate:v2arm64
 ```
+`Note:` This image is an ARM based image, not x86. Use `kentik/ktranslate:v2` if you prefer a x86 based image. 
 
 Further instructions are [here](https://docs.aws.amazon.com/AmazonECR/latest/userguide/getting-started-cli.html).
 
