@@ -21,6 +21,7 @@ trap:
   community: public
   version: ""
   transport: ""
+  v3_config:
 discovery:
   cidrs:
   - 10.10.0.0/24
@@ -147,8 +148,9 @@ Note that setting this value will create an entity in New Relic, but the default
 |-------------|:---------:|----------------------------------------------------------|
 | listen      |     Y     | Listening IP:Port for receiving SNMP Traps               |
 | community   |     N     | SNMP community string for receiving SNMP Traps           |
-| version     |     N     | SNMP version to use: v2c (default) supported today, v3 on roadmap  |
+| version     |     N     | SNMP version to use: v1, v2c (default) supported today, v3  |
 | transport   |     N     | SNMP transport protocol to use [TCP\|UDP] (Default: UDP) |
+| v3_config   |     N     | SNMP v3 config to use. Only used if version is v3.       |
 
 <details>
   <summary>"trap" Config Example:</summary>
@@ -159,6 +161,23 @@ trap:
   community: public
   version: ""
   transport: ""
+```
+
+  <summary>"trap" V3 Config Example:</summary>
+
+```yaml
+trap:
+  listen: 127.0.0.1:162
+  version: v3
+  transport: ""
+  v3_config: 
+    user_name: test
+    authentication_protocol: SHA
+    authentication_passphrase: Pa33Word
+    privacy_protocol: AES
+    privacy_passphrase: hunter2
+    context_engine_id: ""
+    context_name: ""  
 ```
 
 </details>
