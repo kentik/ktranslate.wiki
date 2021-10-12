@@ -31,9 +31,11 @@ Further instructions are [here](https://docs.aws.amazon.com/AmazonECR/latest/use
 | NEW_RELIC_API_KEY	| $NR_INSIGHTS_INSERT_KEY |
 | NR_ACCOUNT_ID |	$NR_ACCOUNT_ID |
 
-4) Create a trigger so that the function runs on every PUT and POST of an object into your S3 bucket. Instructions are [here](https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html).
+4) Grant [permissions](https://aws.amazon.com/premiumsupport/knowledge-center/lambda-execution-role-s3-bucket/) to this lambda. Ensure that the role it runs on has `AmazonS3ReadOnlyAccess` for the S3 bucket you are targeting. 
 
-5) Watch events come into New Relic into the KFlow table. A query to see this data is:
+5) Create a trigger so that the function runs on every PUT and POST of an object into your S3 bucket. Instructions are [here](https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html).
+
+6) Watch events come into New Relic into the KFlow table. A query to see this data is:
 
 ```
 SELECT * FROM KFlow where provider = 'kentik-vpc' SINCE 30 MINUTES AGO 
