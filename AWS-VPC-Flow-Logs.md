@@ -9,6 +9,7 @@ Steps:
 1) Enable VPC logs into an S3 bucket. Follow these [instructions](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-s3.html#flow-logs-s3-create-flow-log). 
 
 `Note:` Ensure that if using a custom format, the version field is added.
+
 `Note:` For better graphs, ensure that the `vpc-id` field is selected.
 
 2) Create a private ECR registry and upload the kentik/ktranslate:v2arm64 image here. For example, assuming your account ID is `451031991406` and you wish to operate in the `us-east-1` region:
