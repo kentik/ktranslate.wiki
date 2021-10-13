@@ -32,6 +32,10 @@ Further instructions are [here](https://docs.aws.amazon.com/AmazonECR/latest/use
 | KENTIK_VPC	| aws |
 | NEW_RELIC_API_KEY	| $NR_INSIGHTS_INSERT_KEY |
 | NR_ACCOUNT_ID |	$NR_ACCOUNT_ID |
+| KENTIK_SAMPLE_RATE | 1 |
+| KENTIK_LOG_LEVEL | info |
+
+Also set the `Timeout` to 20 seconds. 
 
 4) Grant [permissions](https://aws.amazon.com/premiumsupport/knowledge-center/lambda-execution-role-s3-bucket/) to this lambda. Ensure that the role it runs on has `AmazonS3ReadOnlyAccess` for the S3 bucket you are targeting. 
 
