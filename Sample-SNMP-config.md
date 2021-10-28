@@ -274,6 +274,7 @@ File Example:
 | mibs_enabled         |     Y     | Array of all active MIBs ktranslate will poll; polling will only occur if the MIB is valid for a given device          |
 | drop_if_outside_poll |     N     | If the complete polling of metrics takes longer than `poll_time_sec`, drop all values from this cycle (Default: false) |
 | mib_profile_dir      |     N     | Directory to find curated MIB profiles                                                                                 |
+| response_time          |    N       | Boolean. If true, send a ping to measure RTT from the collector to all devices. | 
 
 <details>
   <summary>"global" Config Example:</summary>
