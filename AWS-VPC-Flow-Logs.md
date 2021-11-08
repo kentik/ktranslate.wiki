@@ -15,11 +15,11 @@ Steps:
 2) Create a private ECR registry and upload the kentik/ktranslate:v2arm64 image here. For example, assuming your account ID is `451031991406` and you wish to operate in the `us-east-1` region:
 
 ```
-docker pull kentik/ktranslate:v2arm64
-docker tag kentik/ktranslate:v2arm64 451031991406.dkr.ecr.us-east-1.amazonaws.com/ktranslate:v2arm64
-docker push 451031991406.dkr.ecr.us-east-1.amazonaws.com/ktranslate:v2arm64
+docker pull kentik/ktranslate:v2
+docker tag kentik/ktranslate:v2 451031991406.dkr.ecr.us-east-1.amazonaws.com/ktranslate:v2
+docker push 451031991406.dkr.ecr.us-east-1.amazonaws.com/ktranslate:v2
 ```
-`Note:` This image is an arm64 based image, not x86. Use `kentik/ktranslate:v2` if you prefer a x86 based image. Both images have the same code. 
+`Note:` This image is contains both arm64 and x86 compiled code. Use it on any preferred architecture.  
 
 Further instructions are [here](https://docs.aws.amazon.com/AmazonECR/latest/userguide/getting-started-cli.html).
 
