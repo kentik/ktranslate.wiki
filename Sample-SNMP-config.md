@@ -275,6 +275,8 @@ File Example:
 | drop_if_outside_poll |     N     | If the complete polling of metrics takes longer than `poll_time_sec`, drop all values from this cycle (Default: false) |
 | mib_profile_dir      |     N     | Directory to find curated MIB profiles                                                                                 |
 | response_time          |    N       | Boolean. If true, send a ping to measure RTT from the collector to all devices. | 
+| user_tags             |     N      | Additional key:value pair attributes to decorate all metrics from all devices with.     |
+| match_attributes      |     N      | attribute:regex pairs to whitelist metrics. Only matching attributes are sent.    |
 
 <details>
   <summary>"global" Config Example:</summary>
