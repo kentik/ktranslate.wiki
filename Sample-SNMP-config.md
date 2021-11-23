@@ -266,6 +266,25 @@ File Example:
 
 </details>
 
+<details>
+  <summary>Ways to pass secrets into "SNMPv3 Configs"</summary>
+
+1) Use an environmental variable: 
+
+```
+    authentication_passphrase: ${DEVICE_AUTH_PASSPHRASE}
+```
+
+2) Use AWS Secrets Manager:
+
+```    
+    authentication_passphrase: aws.sm.MyDeviceAuthValue
+```
+
+When using AWS, be sure to set any needed AWS environmental variables needed, for example ```AWS_REGION=us-east-2 AWS_PROFILE=labs```. The prefix `aws.sm.` will cause the key `MyDeviceAuthValue` to be retrieved from AWS SM. 
+
+</details>
+
 ## Global Config Section
 |      Config Item     | Required? |                                                       Description                                                      |
 |----------------------|:---------:|------------------------------------------------------------------------------------------------------------------------|
