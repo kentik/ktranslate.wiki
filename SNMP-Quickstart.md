@@ -39,13 +39,19 @@ Edit the SNMP config file (`snmp-base.yaml`) with your preferred text editor, se
 
 Run a discovery on SNMP devices based on the CIDR and Community String values you've configured:
 
+*This will require you have your New Relic [Account ID](https://docs.newrelic.com/docs/accounts/accounts-billing/account-setup/account-id/) and [Insights Insert Key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#insights-insert-key), replacing `$NR_INSIGHTS_INSERT_KEY` and `$NR_ACCOUNT_ID` in this command, respectively*
+
+*Note! This will not work with a Free Tier Account. Upgrade to a paid account to proceed.*
+
 ```shell
 docker run -ti --name ktranslate-discovery --rm --net=host \
   --user `id -u`:`id -g` \
+  -e NEW_RELIC_API_KEY=$NR_INSIGHTS_INSERT_KEY  \
   -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
   kentik/ktranslate:v2 \
     -snmp /snmp-base.yaml \
-    -log_level info \
+    -tee_logs=true \
+    -nr_account_id=$NR_ACCOUNT_ID \
     -snmp_discovery=true
 ```
 
