@@ -198,6 +198,8 @@ trap:
 | debug               |     N     | Boolean indicator to enable `debug` level logging during discovery (Default: false)                                              |
 | threads             |     Y     | Integer limit of threads to use during discovery *Should be less than the number of cores available to the container*            |
 | no_dedup_engine_id   | N         | Turn off a feature which removes devices who share a common SNMP Engine ID. |
+| check_all_ips | N | If true, check connectivity to all ips in the cidr block, even if the port scan thinks that this ip is down. |
+
 
 <details>
   <summary>"discovery" Config Example:</summary>
