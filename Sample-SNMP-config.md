@@ -191,6 +191,7 @@ trap:
 | ports               |     Y     | Array of target ports to scan during SNMP polling                                                                                |
 | default_communities |     Y     | Array of SNMPv1/v2c community strings to scan during SNMP polling; This array is evaluated in order and discovery will accept the first passing community *Set this OR default_v3 if using SNMPv3*                       |
 | default_v3          |     N     | SNMPv3 config to scan during SNMP polling                                                                                        |
+| other_v3s           |     N     | List of other SNMPv3 configs to scan during SNMP polling. These are appended to any value in `default_v3` and checked in order.                                                                                      |
 | use_snmp_v1         |     N     | Boolean indicator for use of SNMPv1 during discovery (Default: false)                                                            |
 | add_devices         |     Y     | Boolean indicator for adding discovered devices to `devices` segment of config file (Default: true)                              |
 | add_mibs            |     Y     | Boolean indicator for adding discovered MIBs to `global.mibs_enabled` segment of config file (Default: true)                     |
@@ -264,6 +265,17 @@ File Example:
     authentication_passphrase: authPassPrivacy
     privacy_protocol: AES256
     privacy_passphrase: passPrivacy
+  other_v3s:
+  - user_name: test2
+    authentication_protocol: MD5
+    authentication_passphrase: authPassPrivacy2
+    privacy_protocol: AES256
+    privacy_passphrase: passPrivacy2
+  - user_name: test3
+    authentication_protocol: MD5
+    authentication_passphrase: authPassPrivacy3
+    privacy_protocol: AES256
+    privacy_passphrase: passPrivacy3
 ```
 
 </details>
