@@ -250,7 +250,7 @@ File Example:
 | user_name                 |     Y     | User name for SNMPv3 authentication               |
 | authentication_protocol   |     Y     | SNMPv3 authentication protocol [NoAuth\|MD5\|SHA] |
 | authentication_passphrase |     N     | SNMPv3 authentication passphrase                  |
-| privacy_protocol          |     Y     | SNMPv3 privacy protocol [AuthNoPriv\|DES\|AES\|AES192\|AES256\|AES192C\|AES256C]    |
+| privacy_protocol          |     Y     | SNMPv3 privacy protocol [NoPriv\|DES\|AES\|AES192\|AES256\|AES192C\|AES256C] |
 | privacy_passphrase        |     N     | SNMPv3 privacy passphrase                         |
 | context_engine_id         |     N     | SNMPv3 Context EngineID                           |
 | context_name              |     N     | SNMPv3 Context Name                               |
