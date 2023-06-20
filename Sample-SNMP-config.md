@@ -76,6 +76,7 @@ global:
 | no_use_bulkwalkall    |     N      | Boolean. If true, do not use BulkWalkAll snmp operation. Set `true` if the device doesn't support this. (Default: false) | 
 | instrumentationName   |     N      | String. If set, overrides what profile is used in NR. Do not set unless you know what you are doing. |
 | response_time          |    N       | Boolean. If true, send a ping to measure RTT from the collector to this device. | 
+| purge_after_num        |    N       | Integer. If a device is present in the config file but stops appearing throughout `purge_after_num` consecutive discovery attempts, remove it from the list of devices. This value will override the `purge_devices_after_num` global setting. A value of -1 means devices will never be auto-removed. If this value is not provided, devices will not be auto-removed. |
 <details>
   <summary>"devices" Config Example:</summary>
 
@@ -311,6 +312,7 @@ When using AWS, be sure to set any needed AWS environmental variables needed, fo
 | response_time          |    N       | Boolean. If true, send a ping to measure RTT from the collector to all devices. | 
 | user_tags             |     N      | Additional key:value pair attributes to decorate all metrics from all devices with.     |
 | match_attributes      |     N      | attribute:regex pairs to whitelist metrics. Only matching attributes are sent.    |
+| purge_devices_after_num |   N      | Integer. If a device is present in the config file but stops appearing throughout `purge_devices_after_num` consecutive discovery attempts, remove it from the list of devices. By default, devices will not be auto-removed.|
 
 <details>
   <summary>"global" Config Example:</summary>
