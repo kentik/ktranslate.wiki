@@ -1,6 +1,6 @@
 # Pre-reqs
 
-Validate you have `docker` installed and running ([docs](https://docs.docker.com/engine/install/))
+Validate you have `docker` or `podman` installed and running ([docs](https://docs.docker.com/engine/install/))
 
 ```bash
 docker version --format '{{.Server.Version}}'
@@ -11,6 +11,8 @@ Validate you have a non-root user available in the `docker` group ([docs](https:
 ```shell
 grep -e "docker" /etc/group
 ```
+
+Note: `podman` should also work with ktranslate. 
 
 # Step 1
 
