@@ -6,3 +6,6 @@
 ### Flow Overview
 * [New Relic - Quickstart](https://github.com/kentik/ktranslate/wiki/New-Relic-Flow-Collection-Quickstart)
 * [Firehose - Quickstart](https://github.com/kentik/ktranslate/wiki/Firehose-Quickstart)
+
+### Advanced Settings
+* [Advanced Configuration](https://github.com/kentik/ktranslate/wiki/Advanced-Ktranslate-Configuration)
