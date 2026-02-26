@@ -8,139 +8,139 @@ Here's an example of the various configuration options available in the `snmp-ba
 ```yaml
 # Configuration of every device monitored by this container
 devices:
-# Sample of SNMP v2c device
+  # Sample of SNMP v2c device
   ups_snmpv2c__10.10.0.201:
-  device_name: ups_snmpv2c
-  device_ip: 10.10.0.201
-  snmp_comm: $YOUR_COMMUNITY_STRING
-  oid: .1.3.6.1.4.1.318.1.3.27
-  description: "APC Web/SNMP Management Card (MB:v4.1.0 PF:v6.2.1 PN:apc_hw05_aos_621.bin AF1:v6.2.1 AN1:apc_hw05_sumx_621.bin MN:AP9537SUM HR:05 SN: ABC123DEF456 MD:05/21/2016) (Embedded PowerNet SNMP Agent SW v2.2 compatible)"
-  last_checked: 2021-11-09T18:14:59.907821489Z
-  mib_profile: apc_ups.yml
-  provider: kentik-ups
-  poll_time_sec: 300
-  retries: 1
-  timeout_ms: 5000
-  user_tags:
-  owning_team: dc_ops
-  discovered_mibs:
-  - PowerNet-MIB_UPS
-  - TCP-MIB
-  - UDP-MIB
-  purge_after_num: 1
+    device_name: ups_snmpv2c
+    device_ip: 10.10.0.201
+    snmp_comm: $YOUR_COMMUNITY_STRING
+    oid: .1.3.6.1.4.1.318.1.3.27
+    description: "APC Web/SNMP Management Card (MB:v4.1.0 PF:v6.2.1 PN:apc_hw05_aos_621.bin AF1:v6.2.1 AN1:apc_hw05_sumx_621.bin MN:AP9537SUM HR:05 SN: ABC123DEF456 MD:05/21/2016) (Embedded PowerNet SNMP Agent SW v2.2 compatible)"
+    last_checked: 2021-11-09T18:14:59.907821489Z
+    mib_profile: apc_ups.yml
+    provider: kentik-ups
+    poll_time_sec: 300
+    retries: 1
+    timeout_ms: 5000
+    user_tags:
+      owning_team: dc_ops
+    discovered_mibs:
+    - PowerNet-MIB_UPS
+    - TCP-MIB
+    - UDP-MIB
+    purge_after_num: 1
   # Sample of SNMP v3 device
   router_snmpv3__10.10.0.202:
-  device_name: router_snmpv3
-  device_ip: 10.10.0.202
-  snmp_v3:
-  user_name: $YOUR_USER_NAME
-  authentication_protocol: $YOUR_AUTH_PROTOCOL
-  authentication_passphrase: $YOUR_AUTH_PASSPHRASE
-  privacy_protocol: $YOUR_PRIVACY_PROTOCOL
-  privacy_passphrase: $YOUR_PRIVACY_PASSPHRASE
-  oid: .1.3.6.1.4.1.9.1.544
-  description: "Cisco IOS Software, 3800 Software (C3845-ADVENTERPRISEK9-M), Version 15.1(3)T4, RELEASE SOFTWARE (fc1)\r\nTechnical Support: http://www.cisco.com/techsupport\r\nCopyright (c) 1986-2012 by Cisco Systems, Inc.\r\nCompiled Thu 24-May-12 04:27 by prod_rel_team"
-  last_checked: 2021-11-09T18:14:59.907821489Z
-  mib_profile: cisco-asr.yml
-  provider: kentik-router
-  user_tags:
-  owning_team: core-networking
-  discovered_mibs:
-  - BGP4-MIB
-  - CISCO-MEMORY-POOL-MIB
-  - CISCO-PROCESS-MIB
-  - IF-MIB
-  - OSPF-MIB
-  engine_id: "80:00:01:01:0a:14:1e:28"
-  match_attributes:
-  if_interface_name: "^Ten.*|^Gig.*"
-  "!if_Alias": "[Uu]plink"
+    device_name: router_snmpv3
+    device_ip: 10.10.0.202
+    snmp_v3:
+      user_name: $YOUR_USER_NAME
+      authentication_protocol: $YOUR_AUTH_PROTOCOL
+      authentication_passphrase: $YOUR_AUTH_PASSPHRASE
+      privacy_protocol: $YOUR_PRIVACY_PROTOCOL
+      privacy_passphrase: $YOUR_PRIVACY_PASSPHRASE
+    oid: .1.3.6.1.4.1.9.1.544
+    description: "Cisco IOS Software, 3800 Software (C3845-ADVENTERPRISEK9-M), Version 15.1(3)T4, RELEASE SOFTWARE (fc1)\r\nTechnical Support: http://www.cisco.com/techsupport\r\nCopyright (c) 1986-2012 by Cisco Systems, Inc.\r\nCompiled Thu 24-May-12 04:27 by prod_rel_team"
+    last_checked: 2021-11-09T18:14:59.907821489Z
+    mib_profile: cisco-asr.yml
+    provider: kentik-router
+    user_tags:
+      owning_team: core-networking
+    discovered_mibs:
+    - BGP4-MIB
+    - CISCO-MEMORY-POOL-MIB
+    - CISCO-PROCESS-MIB
+    - IF-MIB
+    - OSPF-MIB
+    engine_id: "80:00:01:01:0a:14:1e:28"
+    match_attributes:
+      if_interface_name: "^Ten.*|^Gig.*"
+      "!if_Alias": "[Uu]plink"
   # Sample of SNMP v1 device
   netbotz_snmpv1__10.10.0.203:
-  device_name: netbotz_snmpv1
-  device_ip: 10.10.0.201
-  snmp_comm: $YOUR_COMMUNITY_STRING
-  use_snmp_v1: true
-  oid: .1.3.6.1.4.1.5528.100.20.10.2013
-  description: "Linux netbotz930A7A 2.6.12 #307 Wed Dec 29 15:25:32 EST 2010 ppc"
-  last_checked: 2021-11-09T18:14:59.907821489Z
-  mib_profile: apc-netbotz.yml
-  provider: kentik-netbotz
-  user_tags:
-  owning_team: sys_ops
-  discovered_mibs:
-  - IF-MIB
-  - IP-MIB
-  - TCP-MIB
-  - UDP-MIB
-  no_use_bulkwalkall: true
+    device_name: netbotz_snmpv1
+    device_ip: 10.10.0.201
+    snmp_comm: $YOUR_COMMUNITY_STRING
+    use_snmp_v1: true
+    oid: .1.3.6.1.4.1.5528.100.20.10.2013
+    description: "Linux netbotz930A7A 2.6.12 #307 Wed Dec 29 15:25:32 EST 2010 ppc"
+    last_checked: 2021-11-09T18:14:59.907821489Z
+    mib_profile: apc-netbotz.yml
+    provider: kentik-netbotz
+    user_tags:
+      owning_team: sys_ops
+    discovered_mibs:
+    - IF-MIB
+    - IP-MIB
+    - TCP-MIB
+    - UDP-MIB
+    no_use_bulkwalkall: true
   # Sample of "flow only" device
   flow_only__10.10.0.210:
-  device_name: flow_only
-  device_ip: 10.10.0.210
-  user_tags:
-  owning_team: net_eng
-  flow_only: true
+    device_name: flow_only
+    device_ip: 10.10.0.210
+    user_tags:
+      owning_team: net_eng
+    flow_only: true
   # Sample of "ping only" device
   ping_only__10.10.0.220:
-  device_name: ping_only
-  device_ip: 10.10.0.220
-  provider: kentik-ping
-  user_tags:
-  owning_team: load_balancing
-  ping_only: true
-  ping_interval_sec: 5
+    device_name: ping_only
+    device_ip: 10.10.0.220
+    provider: kentik-ping
+    user_tags:
+      owning_team: load_balancing
+    ping_only: true
+    ping_interval_sec: 5
   # Sample of Arista eAPI device
   arista_eapi_10.10.0.230:
-  device_name: arista_eapi
-  device_ip: 10.10.0.230
-  snmp_comm: public
-  oid: .1.3.6.1.4.1.30065.1.3011.7020.3735.24.2878.2
-  description: "Arista Networks EOS version 4.22.9M running on an Arista
-  Networks DCS-7020SR-24C2"
-  last_checked: 2021-11-09T18:14:59.907821489Z
-  mib_profile: arista-switch.yml
-  provider: kentik-switch
-  discovered_mibs:
-  - ARISTA-BGP4V2-MIB
-  - ARISTA-QUEUE-MIB
-  - BGP4-MIB
-  - HOST-RESOURCES-MIB
-  - IF-MIB
-  ext:
-  ext_only: false
-  eapi_config:
-  username: $YOUR_ARISTA_API_USERNAME
-  password: $YOUR_ARISTA_API_PASSWORD
-  transport: https
-  port: 443
+    device_name: arista_eapi
+    device_ip: 10.10.0.230
+    snmp_comm: public
+    oid: .1.3.6.1.4.1.30065.1.3011.7020.3735.24.2878.2
+    description: "Arista Networks EOS version 4.22.9M running on an Arista
+    Networks DCS-7020SR-24C2"
+    last_checked: 2021-11-09T18:14:59.907821489Z
+    mib_profile: arista-switch.yml
+    provider: kentik-switch
+    discovered_mibs:
+    - ARISTA-BGP4V2-MIB
+    - ARISTA-QUEUE-MIB
+    - BGP4-MIB
+    - HOST-RESOURCES-MIB
+    - IF-MIB
+    ext:
+      ext_only: false
+      eapi_config:
+        username: $YOUR_ARISTA_API_USERNAME
+        password: $YOUR_ARISTA_API_PASSWORD
+        transport: https
+        port: 443
   # Sample of Meraki Dashboard API device
   meraki_dashboard_api:
-  device_name: meraki_controller
-  device_ip: snmp.meraki.com
-  provider: meraki-cloud-controller
-  ext:
-  ext_only: true
-  meraki_config:
-  api_key: $YOUR_MERAKI_API_KEY
-  monitor_devices: true
-  monitor_org_changes: true
-  monitor_uplinks: true
-  monitor_vpn_status: true
-  organizations:
-  - "Top Org.*"
-  networks:
-  - "Production"
-  - "Guest"
-  product_types:
-  - appliance
-  preferences:
-  device_status_only: true
-  hide_uplink_usage: false
-  show_vpn_peers: true
-  show_network_attr: true
+    device_name: meraki_controller
+    device_ip: snmp.meraki.com
+    provider: meraki-cloud-controller
+    ext:
+      ext_only: true
+      meraki_config:
+        api_key: $YOUR_MERAKI_API_KEY
+        monitor_devices: true
+        monitor_org_changes: true
+        monitor_uplinks: true
+        monitor_vpn_status: true
+        organizations:
+          - "Top Org.*"
+        networks:
+          - "Production"
+          - "Guest"
+        product_types:
+          - appliance
+        preferences:
+          device_status_only: true
+          hide_uplink_usage: false
+          show_vpn_peers: true
+          show_network_attr: true
   # Configuration for receipt of SNMP Traps
-  trap:
+trap:
   listen: 0.0.0.0:1620
   community: public
   version: ""
@@ -149,7 +149,7 @@ devices:
   trap_only: false
   drop_undefined: false
   # Configuration for the SNMP discovery job
-  discovery:
+discovery:
   cidrs:
   - 10.0.0.0/24
   - 10.0.0.202/32
@@ -191,14 +191,15 @@ devices:
   retries: 0
   global_v3: null
   response_time: false
-  user_tags:
+    user_tags:
   environment: production
   match_attributes:
-  if_Description: ".*WAN.*"
+    if_Description: ".*WAN.*"
   purge_devices_after_num: 0
 ```
 
 ## Devices section
+
 | Key name | Required | Description |
 | --- | --- | --- |
 | device_name | Yes | Name of the device. This is the unique identifier for the device. |
@@ -231,6 +232,7 @@ devices:
 | ext.ext_only | | Disables all SNMP polling for this `device_name` config. Default: `false`. |
 
 ## Trap section
+
 | Key name | Required | Description |
 | --- | --- | --- |
 | listen | Yes | Listening IP port for receiving SNMP traps. By default it's set to `0.0.0.0:1620` and we use a redirect in your `docker run ...` command to redirect the more common UDP 162 on the host to UDP 1620 in the container.  The redirect is done with this flag `-p 162:1620/udp` |
@@ -242,6 +244,7 @@ devices:
 | drop_undefined | | Setting this to `true` will prevent the container from forwarding any SNMP trap messages that are not explicitly defined in an existing SNMP profile. (Default: `false`) |
 
 ## Discovery section
+
 | Key name | Required | Description |
 | --- | --- | --- |
 | cidrs | Yes | Array of target IP ranges in [CIDR notation](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing#CIDR_notation). Be mindful with the size of these ranges to [avoid a timeout](/docs/network-performance-monitoring/troubleshooting/snmp-discovery-no-devices). |
@@ -260,6 +263,7 @@ devices:
 | check_all_ips | | When set to `true`, forces the discovery job to attempt SNMP connectivity against every target IP address from the `cidrs` array, without checking for liveliness first via TCP port scan. This setting will slow down discovery jobs, but can help bypass issues where discovery is failing against devices that are not listed in your `cidrs` array with `/32` overrides. By default, it's set to `false` |
 
 ## Global section
+
 | Key name | Required | Description |
 | --- | --- | --- |
 | poll_time_sec | Yes | Time in seconds to poll devices. This can be overridden per device using the `devices.<deviceName>.poll_time_sec` attribute. By default, it's set to `60`. |
