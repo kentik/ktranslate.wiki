@@ -11,4 +11,4 @@
 * [Advanced Configuration](https://github.com/kentik/ktranslate/wiki/Advanced-Ktranslate-Configuration)
 
 ### Troubleshooting
-* [Discovery maps to unexpected profile](https://github.com/kentik/ktranslate/wiki/Troubleshooting-%E2%80%90-Discovery-maps-to-unexpected-profile)
+* [Discovery maps to unexpected profile](https://github.com/kentik/ktranslate/wiki/Discovery-maps-to-unexpected-profile)
