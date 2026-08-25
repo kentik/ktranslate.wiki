@@ -9,6 +9,9 @@
 
 ### Advanced Settings
 * [Advanced Configuration](https://github.com/kentik/ktranslate/wiki/Advanced-Ktranslate-Configuration)
+* [Sending data with OTLP](https://github.com/kentik/ktranslate/wiki/Sending-Data-with-OTLP)
+* [NetBox discovery](https://github.com/kentik/ktranslate/wiki/NetBox-Discovery)
+* [Sinks, formats, and rollups](https://github.com/kentik/ktranslate/wiki/Sinks-Formats-and-Rollups)
 
 ### Troubleshooting
 * [Discovery maps to unexpected profile](https://github.com/kentik/ktranslate/wiki/Discovery-maps-to-unexpected-profile)

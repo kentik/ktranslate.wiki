@@ -1,6 +1,12 @@
 # Advanced Ktranslate Configuration
 If you want to explore all the options you can use when configuring the monitoring of your network, see the following sections.
 
+Also see:
+
+* [Sending data with OTLP](Sending-Data-with-OTLP) — Grafana Cloud / Alloy (`-format=otel`)
+* [NetBox discovery](NetBox-Discovery) — `discovery.netbox` as the device source of truth
+* [Sinks, formats, and rollups](Sinks-Formats-and-Rollups) — Kafka/S3/parquet, rollup flags, trap forwarder
+
 # `snmp-base.yaml`
 
 Here's an example of the various configuration options available in the `snmp-base.yaml` file used by the `ktranslate` Docker image to poll for SNMP and flow data devices.
@@ -242,13 +248,15 @@ discovery:
 | v3_config | | [SNMP v3 config](#snmpv3-config) to use. Only used if `version: v3`. |
 | trap_only | | Setting this to `true` will prevent the container from attempting any SNMP or ICMP polling, used in cases where you want a container that only listens for incoming traps. |
 | drop_undefined | | Setting this to `true` will prevent the container from forwarding any SNMP trap messages that are not explicitly defined in an existing SNMP profile. (Default: `false`) |
+| endpoint | | Destination host when using `-format=snmp` to re-emit traps ([PR #704](https://github.com/kentik/ktranslate/pull/704)). |
+| endpoint_port | | Destination UDP/TCP port for `-format=snmp` trap forwarding. |
 
 ## Discovery section
 
 | Key name | Required | Description |
 | --- | --- | --- |
 | cidrs | Yes | Array of target IP ranges in [CIDR notation](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing#CIDR_notation). Be mindful with the size of these ranges to [avoid a timeout](/docs/network-performance-monitoring/troubleshooting/snmp-discovery-no-devices). |
-| ignore_list | | Array of IP addresses that you wish to explicitly ignore during all discovery jobs. |
+| ignore_list | | Array of IP addresses **or CIDR blocks** to skip during discovery (CIDR support: [PR #820](https://github.com/kentik/ktranslate/pull/820)). Applies to CIDR scans and [NetBox discovery](NetBox-Discovery). |
 | debug | | Indicates whether to enable debug level logging during discovery. By default, it's set to `false` |
 | ports | Yes | Array of target ports to scan during SNMP polling. |
 | default_communities | Yes (Required for SNMPv1/2c) | Array of SNMPv1/v2c community strings to scan during SNMP polling. This array is evaluated in order and discovery accepts the first passing community. |
@@ -261,6 +269,8 @@ discovery:
 | replace_devices | Yes | Indicates whether to replace discovered devices if they already exist in the `devices` section of the `snmp-base.yaml` file. By default, it's set to `true`. |
 | no_dedup_engine_id | | When set to `true`, disables deduplication of discovered devices if it appears that they are the same device, based on their reported SNMP engine ID. By default, it's set to `false` |
 | check_all_ips | | When set to `true`, forces the discovery job to attempt SNMP connectivity against every target IP address from the `cidrs` array, without checking for liveliness first via TCP port scan. This setting will slow down discovery jobs, but can help bypass issues where discovery is failing against devices that are not listed in your `cidrs` array with `/32` overrides. By default, it's set to `false` |
+| no_use_bulkwalkall | | When `true`, every **newly discovered** device is stamped with `no_use_bulkwalkall: true` ([PR #766](https://github.com/kentik/ktranslate/pull/766)). Changing this back to `false` later does **not** rewrite devices already in the file. |
+| [netbox](NetBox-Discovery) | | When `netbox.url` is set, discovery lists devices from NetBox instead of scanning `cidrs`. See [NetBox discovery](NetBox-Discovery). |
 
 ## Global section
 
@@ -280,6 +290,7 @@ discovery:
 | response_time | | Indicates whether [response time](#response_time-attribute) polling is enabled for all devices in the configuration file. By default, it's set to `false`. |
 | purge_devices_after_num | | Removes devices from config file after X scheduled discovery jobs have failed. Set this to `-1` to keep devices forever, or any integer >= `1` to set up a purge threshold. By default, it's set to `0`. |
 | [watch_profile_changes](#watch-profile-changes) | | Sets up a watcher to [reload SNMP threads](#reload-snmp-threads) on changes to profiles in the `mib_profile_dir` path. By default, it's set to `false`. |
+| ping_only | | When `true` in **global**, treat every device as ping-only ([PR #848](https://github.com/kentik/ktranslate/pull/848)). Per-device `ping_only` still works and is documented below. |
 
 # Cloud provider secrets
 
@@ -378,7 +389,7 @@ SNMPv3 configuration
 | Key name | Required | Description |
 | --- | --- | --- |
 | user_name | Yes | User name for SNMPv3 authentication. |
-| authentication_protocolhttps://grafana.com/docs/grafana-cloud/machine-learning/assistant/privacy-and-security/privacy/ | Yes | SNMPv3 authentication protocol. The possible values are `NoAuth`, `MD5`, or `SHA` |
+| authentication_protocol | Yes | SNMPv3 authentication protocol. The possible values are `NoAuth`, `MD5`, or `SHA` |
 | authentication_passphrase | | SNMPv3 authentication passphrase |
 | privacy_protocol | Yes | SNMPv3 privacy protocol. The possible values are `NoPriv`, `DES`, `AES`, `AES192`, `AES256`, `AES192C`, or `AES256C` |
 | privacy_passphrase | |  SNMPv3 privacy passphrase |
@@ -836,7 +847,7 @@ DOES_NOT_MATCH: true
 
 # The `response_time` and `ping_only` attributes
 
-To support monitoring of devices where performance statistics are not accessible or available, or in simple cases where basic round-trip time (RTT) monitoring is required, you can either set the `global.response_time` or `devices.[].ping_only` attributes to `true`.
+To support monitoring of devices where performance statistics are not accessible or available, or in simple cases where basic round-trip time (RTT) monitoring is required, you can set `global.response_time`, `global.ping_only` ([PR #848](https://github.com/kentik/ktranslate/pull/848)), or `devices.[].ping_only` to `true`. `global.ping_only: true` applies ping-only to every device in the file.
 
 This feature uses the [go-ping](https://pkg.go.dev/github.com/sparrc/go-ping) package to send either ICMP (default) or unprivileged UDP packets to devices in order to collect the average, min, max, and stddev round-trip time (RTT). This package also shows packet loss percentage for the endpoint based on sending one packet/sec from `ktranslate` to the device IP address, which can be overridden by setting the `devices.[].ping_interval_sec` attribute. You can switch from the default use of privileged ICMP packets to UDP by setting the `KENTIK_PING_PRIV=false` environment variable during Docker runtime.
 
@@ -961,6 +972,16 @@ KT_GIT_ACCESS_TOKEN=$GITHUB_TOKEN \
 | `KT_GIT_PUSH_BRANCH` | After SNMP discovery updates the YAML, push to this **existing** remote branch. ktranslate will not create the branch. |
 | `KT_GIT_COMMIT_NAME` | Committer name for discovery pushes. |
 | `KT_GIT_COMMIT_EMAIL` | Committer email for discovery pushes. |
+
+
+
+# Overriding the ifHighSpeed OID
+
+Some devices do not implement `ifHighSpeed`. Set `KT_IFSPEED_OID` to the OID ktranslate should walk for interface speed instead ([PR #852](https://github.com/kentik/ktranslate/pull/852)). Example for classic `ifSpeed`:
+
+```
+KT_IFSPEED_OID=1.3.6.1.2.1.2.2.1.5
+```
 
 # Automatically reloading custom SNMP profiles
 
