@@ -166,6 +166,10 @@ docker run -ti --name ktranslate --rm --net=host \
 ***Don't forget to add any new mibs into your `snmp-base.yaml` file in the `mibs_enabled:` section.***
 
 
+To load a **full fork** of [kentik/snmp-profiles](https://github.com/kentik/snmp-profiles) instead of a bind-mount, set `profile_git_url` (and optional `profile_git_commit`) in the `global` section of `snmp-base.yaml`. See [Loading SNMP profiles from Git](https://github.com/kentik/ktranslate/wiki/Advanced-Ktranslate-Configuration#loading-snmp-profiles-from-git).
+
+
+
 Verify that these are working by first looking for the log line like
 
 ```

@@ -269,6 +269,8 @@ discovery:
 | poll_time_sec | Yes | Time in seconds to poll devices. This can be overridden per device using the `devices.<deviceName>.poll_time_sec` attribute. By default, it's set to `60`. |
 | drop_if_outside_poll | | Indicates whether to drop all values from this cycle if polling takes longer than the value set in `poll_time_sec`. By default, it's set to `false`. |
 | mib_profile_dir | | Directory to find curated MIB profiles. These are pulled into the `ktranslate` image automatically from Kentik's [snmp-profiles](https://github.com/kentik/snmp-profiles) repository and can be overridden at Docker runtime by creating a volume mount of your own local directory of profiles. |
+| [profile_git_url](#loading-snmp-profiles-from-git) | | HTTPS URL of a [snmp-profiles](https://github.com/kentik/snmp-profiles)-shaped Git repo. When set, ktranslate clones this repo at startup into a temp directory and loads YAML profiles from it instead of `mib_profile_dir`. See [PR #803](https://github.com/kentik/ktranslate/pull/803). |
+| profile_git_commit | | Optional Git commit SHA to check out after cloning `profile_git_url`. When omitted, ktranslate uses HEAD of the cloned branch (the repo default, or `KT_GIT_PULL_BRANCH` if set). |
 | mibs_db | | |
 | mibs_enabled | Yes | Array of all active MIBs the `ktranslate` Docker image will poll. This list is automatically generated during discovery if the `discovery_add_mibs` attribute is `true`. MIBs not listed here will not be polled on any device in the configuration file. You can specify a SNMP table directly in a MIB file using `MIB-NAME.tableName` syntax. Ex: `HOST-RESOURCES-MIB.hrProcessorTable`. |
 | timeout_ms | Yes | Time in milliseconds SNMP queries timeout. This can be overridden per device using the `devices.<deviceName>.timeout_ms` attribute. By default, it's set to `3000`. |
@@ -902,6 +904,63 @@ By default, flow data containers will collect and process every flow packet they
 ```
 --filters addr,src_addr,%,10.0.0.0/24 --filters int,l4_dst_port,!=,8531
 ```
+
+
+# Loading SNMP profiles from Git
+
+The Docker image ships profiles cloned from [kentik/snmp-profiles](https://github.com/kentik/snmp-profiles) at **build** time (`KENTIK_SNMP_PROFILE_REPO` build-arg). To point a **running** container at a fork without rebuilding the image, set these keys in the `global` section of `snmp-base.yaml`:
+
+```yaml
+global:
+  mib_profile_dir: /etc/ktranslate/profiles
+  profile_git_url: https://github.com/YOU/snmp-profiles
+  profile_git_commit: a8ec300c40489850b7fee7ba682438079e7d865f   # optional
+```
+
+ktranslate clones `profile_git_url` at process start (into a temp dir) and loads every profile YAML from that clone. The fork must keep the upstream layout (`profiles/kentik_snmp/<vendor>/*.yml`). Recreate the container after you change the URL or commit — the clone does not refresh in place.
+
+| Environment variable | Purpose |
+| --- | --- |
+| `KT_GIT_PULL_BRANCH` | Clone this branch instead of the repo default. |
+| `KT_GIT_ACCESS_USERNAME` | GitHub username (or `x-access-token`) for a **private** repo. |
+| `KT_GIT_ACCESS_TOKEN` | Personal access token used with `KT_GIT_ACCESS_USERNAME`. |
+
+Private-repo auth landed in [PR #877](https://github.com/kentik/ktranslate/pull/877) / [issue #869](https://github.com/kentik/ktranslate/issues/869). Example:
+
+```
+docker run -d --name ktranslate-snmp \
+  -v `pwd`/snmp-base.yaml:/snmp-base.yaml \
+  -e KT_GIT_ACCESS_USERNAME=$GITHUB_USER \
+  -e KT_GIT_ACCESS_TOKEN=$GITHUB_TOKEN \
+  -e KT_GIT_PULL_BRANCH=my-fork-branch \
+  kentik/ktranslate:v2 \
+    -snmp /snmp-base.yaml \
+    -metrics=jchf \
+    nr1.snmp
+```
+
+Discovery and polling must use the **same** `profile_git_url`. If only the poller clones the fork, discovery writes `mib_profile` names from the image library and the poller then looks at a different set.
+
+This is an alternative to bind-mounting a local checkout over `/etc/ktranslate/profiles`. `watch_profile_changes` still applies only to a mounted `mib_profile_dir`, not to the Git clone.
+
+## Loading `snmp-base.yaml` from Git
+
+The same Git helper can pull the SNMP **config** file (and optionally push discovery updates). Prefix the `-snmp` (or `-config`) path with `git://`:
+
+```
+KT_GIT_PULL_BRANCH=main \
+KT_GIT_ACCESS_USERNAME=$GITHUB_USER \
+KT_GIT_ACCESS_TOKEN=$GITHUB_TOKEN \
+  ktranslate -snmp git://github.com/YOU/config-repo/snmp.yaml
+```
+
+`git://github.com/OWNER/REPO/path/to/file.yaml` is a ktranslate URL scheme (not the Git protocol). Optional:
+
+| Environment variable | Purpose |
+| --- | --- |
+| `KT_GIT_PUSH_BRANCH` | After SNMP discovery updates the YAML, push to this **existing** remote branch. ktranslate will not create the branch. |
+| `KT_GIT_COMMIT_NAME` | Committer name for discovery pushes. |
+| `KT_GIT_COMMIT_EMAIL` | Committer email for discovery pushes. |
 
 # Automatically reloading custom SNMP profiles
 
